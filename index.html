@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sup’Sokker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Lalezar&family=Libre+Baskerville:wght@700&family=Lilita+One&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#14213d;--muted:#5b6478;--line:#e3e7ee;--blue:#2f5d9e}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);background:#f1f4f8}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px max(22px,calc((100% - 1000px)/2))}
+  .logo{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:10px}
+  .ring{width:20px;height:20px;border:5px solid var(--blue);border-radius:50%}
+  .lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:8px;padding:3px;background:#fff}
+  .lang button{border:0;background:none;font:inherit;font-size:.9rem;font-weight:700;padding:2px 10px;border-radius:6px;cursor:pointer;color:var(--muted)}
+  .lang button.on{background:var(--ink);color:#fff}
+  main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px 22px 60px;text-align:center}
+  h1{font-family:'Libre Baskerville','Amiri',Georgia,serif;font-size:clamp(1.9rem,5vw,2.8rem);margin:0 0 8px}
+  .sub{color:var(--muted);font-size:1.1rem;margin:0 0 36px}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;max-width:860px}
+  .choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:330px;padding:30px 24px;border-radius:22px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+  .choice:hover,.choice:focus-visible{transform:translateY(-4px)}
+  .choice small{font-size:1.05rem}
+  .choice .go{margin-top:10px;font-weight:700;padding:10px 22px;border-radius:999px}
+  .kids{background:radial-gradient(#ff8a33 2.5px,transparent 3px) 0 0/22px 22px,#ff6b00;border:4px solid #1a1033;box-shadow:8px 8px 0 #1a1033;color:#1a1033}
+  .kids:hover{box-shadow:12px 12px 0 #1a1033}
+  .kids b{font-family:'Lilita One','Lalezar',sans-serif;font-weight:400;font-size:2.4rem;color:#fff;-webkit-text-stroke:3px #1a1033;paint-order:stroke fill;text-shadow:4px 4px 0 #1a1033}
+  .kids small{font-weight:700}
+  .kids .go{background:#ffd60a;border:3px solid #1a1033;box-shadow:3px 3px 0 #1a1033}
+  .kids svg{width:110px;animation:hop 1s ease-in-out infinite;transform-origin:50% 100%}
+  @keyframes hop{0%,100%{transform:translateY(0) scale(1.06,.94)}40%{transform:translateY(-18px) scale(.96,1.04)}}
+  .adults{background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(20,33,61,.05),0 10px 30px rgba(20,33,61,.08);color:var(--ink)}
+  .adults:hover{box-shadow:0 1px 2px rgba(20,33,61,.05),0 18px 40px rgba(20,33,61,.12)}
+  .adults b{font-family:'Libre Baskerville','Amiri',Georgia,serif;font-size:2rem}
+  .adults small{color:var(--muted)}
+  .adults .go{background:var(--blue);color:#fff}
+  .adults .icon{width:96px;height:96px;border-radius:50%;border:12px solid var(--blue)}
+  label.remember{margin-top:26px;color:var(--muted);font-size:.95rem;display:flex;gap:8px;align-items:center;cursor:pointer}
+  @media(max-width:680px){.choices{grid-template-columns:1fr}.choice{min-height:250px}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="ring"></span>Sup’Sokker</div>
+  <div class="lang"><button data-l="tn">تونسي</button><button data-l="ar">عربي</button><button data-l="fr">FR</button></div>
+</header>
+<main>
+  <h1 data-i="title"></h1>
+  <p class="sub" data-i="sub"></p>
+  <div class="choices">
+    <a class="choice kids" href="kids.html" data-go="kids">
+      <svg viewBox="0 0 120 140" aria-hidden="true"><path d="M46 116 v14 h-9 M74 116 v14 h9" stroke="#1a1033" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="16" y="26" width="88" height="92" rx="22" fill="#fff" stroke="#1a1033" stroke-width="5"/><path d="M34 26 L42 8 L52 26Z" fill="#ff3d8b" stroke="#1a1033" stroke-width="4" stroke-linejoin="round"/><circle cx="44" cy="62" r="12" fill="#fff" stroke="#1a1033" stroke-width="4"/><circle cx="44" cy="63" r="5.5" fill="#1a1033"/><circle cx="76" cy="62" r="12" fill="#fff" stroke="#1a1033" stroke-width="4"/><circle cx="76" cy="63" r="5.5" fill="#1a1033"/><ellipse cx="30" cy="82" rx="7" ry="4" fill="#ff3d8b" opacity=".5"/><ellipse cx="90" cy="82" rx="7" ry="4" fill="#ff3d8b" opacity=".5"/><path d="M48 80 Q60 94 72 80" fill="#ff6f91" stroke="#1a1033" stroke-width="5" stroke-linecap="round"/></svg>
+      <b data-i="kids"></b>
+      <small data-i="kidsSub"></small>
+      <span class="go" data-i="kidsGo"></span>
+    </a>
+    <a class="choice adults" href="adults.html" data-go="adults">
+      <span class="icon" aria-hidden="true"></span>
+      <b data-i="adults"></b>
+      <small data-i="adultsSub"></small>
+      <span class="go" data-i="adultsGo"></span>
+    </a>
+  </div>
+  <label class="remember"><input type="checkbox" id="remember"> <span data-i="remember"></span></label>
+</main>
+<script>
+const TXT={
+  tn:{title:'شكون إنت؟',sub:'اختار النسخة اللي تناسبك.',kids:'أنا صغير',kidsSub:'كرتون، لعب وتست بالتصاور',kidsGo:'يلّا! ←',adults:'أنا كبير',adultsSub:'ولي، معلّم ولا طبيب',adultsGo:'ادخل ←',remember:'تفكّر اختياري على هالجهاز'},
+  ar:{title:'من أنت؟',sub:'اختر النسخة المناسبة لك.',kids:'أنا طفل',kidsSub:'رسوم متحركة، ألعاب واختبار بالصور',kidsGo:'هيا! ←',adults:'أنا راشد',adultsSub:'ولي، معلّم أو طبيب',adultsGo:'ادخل ←',remember:'تذكّر اختياري على هذا الجهاز'},
+  fr:{title:'Qui êtes-vous ?',sub:'Choisissez la version qui vous correspond.',kids:'Je suis un enfant',kidsSub:'Dessin animé, jeux et quiz en images',kidsGo:"C'est parti ! →",adults:'Je suis un adulte',adultsSub:'Parent, enseignant ou médecin',adultsGo:'Entrer →',remember:'Se souvenir de mon choix sur cet appareil'}
+};
+// A remembered choice goes straight to that version; the ⇄ button inside each version comes back with ?choose
+const choosing=location.search.includes('choose');
+if(choosing)localStorage.removeItem('audience');
+const saved=localStorage.getItem('audience');
+if(saved==='kids'||saved==='adults')location.replace(saved+'.html');
+
+function setLang(l){
+  localStorage.setItem('lang',l);const t=TXT[l];
+  document.documentElement.lang=l==='fr'?'fr':'ar';document.documentElement.dir=l==='fr'?'ltr':'rtl';
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+document.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>{if(document.getElementById('remember').checked)localStorage.setItem('audience',a.dataset.go);});
+setLang(localStorage.getItem('lang')||'tn');
+</script>
+</body>
+</html>

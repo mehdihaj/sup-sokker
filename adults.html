@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sup’Sokker – الكشف المبكر عن سكري الأطفال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Libre+Baskerville:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<style>
+:root{--ink:#14213d;--muted:#5b6478;--line:#e3e7ee;--alt:#f1f4f8;--blue:#2f5d9e;--blue-d:#234a80;--accent:#a8432c;--red:#b3261e;--green:#2e7d4f;--amber:#a14a07;--dark:#0f1830}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Tajawal','Segoe UI',system-ui,sans-serif;background:#fff;color:var(--ink);line-height:1.6;overflow-x:hidden}
+img.e{width:1em;height:1em;vertical-align:-.12em}
+h1,h2,h3{font-family:'Libre Baskerville','Amiri',Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+.wrap{max-width:1100px;margin:auto;padding:0 22px}
+.hide{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:1rem;padding:12px 22px;border-radius:10px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;text-decoration:none;transition:background .2s,transform .2s,box-shadow .2s}
+.btn:hover{background:var(--blue-d);transform:translateY(-1px);box-shadow:0 4px 12px rgba(20,33,61,.14)}
+.btn.white{background:#fff;color:var(--ink);border-color:var(--line)}.btn.white:hover{background:var(--alt);box-shadow:none}
+.btn.cyan{background:#fff;color:var(--blue);border-color:var(--blue)}.btn.cyan:hover{background:#eef3fb;box-shadow:none}
+.btn.pink{background:var(--accent);border-color:var(--accent)}.btn.pink:hover{background:#8e3622}
+.btn.sm{font-size:.9rem;padding:7px 14px;border-radius:8px}
+nav{position:sticky;top:0;z-index:1000;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px max(22px,calc((100% - 1100px)/2 + 22px));background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font-family:'Libre Baskerville',Georgia,serif;font-weight:600;font-size:1.35rem;display:flex;align-items:center;gap:10px}
+.ring{width:20px;height:20px;border:5px solid var(--blue);border-radius:50%}
+.links{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--muted);padding:4px 10px;border-radius:6px;font-weight:500}
+.links a:hover{color:var(--ink);background:var(--alt)}
+.lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:8px;padding:3px}
+.lang button{border:0;background:none;font:inherit;font-size:.9rem;font-weight:700;padding:2px 10px;border-radius:6px;cursor:pointer;color:var(--muted)}
+.lang button.on{background:var(--ink);color:#fff}
+.hero{padding:90px 0 80px;background:linear-gradient(180deg,#fff 0%,var(--alt) 100%);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:center}
+.eyebrow,.sticker{display:inline-block;color:var(--blue);font-weight:700;letter-spacing:.06em;font-size:.85rem;text-transform:uppercase;margin-bottom:10px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.01em}
+.hero .sub{font-size:1.15rem;color:var(--muted);max-width:560px;margin:18px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(20,33,61,.05),0 10px 30px rgba(20,33,61,.06);padding:26px}
+.fact{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fact b{direction:ltr;unicode-bidi:isolate;font-family:'Libre Baskerville',Georgia,serif;font-size:2rem;font-weight:600;color:var(--blue);min-width:130px;white-space:nowrap}
+.fact span{color:var(--muted)}
+.facts small{display:block;margin-top:12px}.facts small a{color:var(--muted);font-size:.85rem}
+section{padding:84px 0}
+.sec-title{text-align:center;margin-bottom:40px}
+.sec-title h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.bg-slime{background:var(--dark);color:#fff}.bg-slime .sticker{color:#9db8e6}
+.bg-yellow,.bg-cyan{background:#fff}.bg-purple,.bg-alt{background:var(--alt)}
+.tv{max-width:960px;margin:auto;background:#0a1124;border:1px solid #26314d;border-radius:18px;padding:12px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.ant{display:none}
+.screen{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#9fb8d6}
+.screen canvas{display:block;width:100%!important;height:100%!important}
+.caption{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;font-weight:500;font-size:clamp(.95rem,2.2vw,1.3rem);line-height:1.45;color:#fff;background:rgba(10,15,30,.66);padding:6px 16px;border-radius:8px;pointer-events:none}
+.caption:empty{display:none}
+.caption.pop{animation:cap .4s ease}
+@keyframes cap{from{opacity:0}}
+.chapter{position:absolute;top:16px;inset-inline-start:16px;background:rgba(255,255,255,.92);color:var(--ink);border-radius:6px;padding:2px 10px;font-size:.85rem;font-weight:700}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:rgba(13,21,41,.45);cursor:pointer}
+.bigplay{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .2s}
+.overlay:hover .bigplay{transform:scale(1.06)}
+.bigplay svg{width:30px;margin-left:5px}.bigplay svg path{fill:var(--ink);stroke:none}
+.overlay b{font-size:1.1rem;font-weight:700;color:#fff}
+.wipe{position:absolute;inset:0;background:#0a1124;opacity:0;pointer-events:none}
+.wipe.go{animation:wipe .7s ease-in-out}
+@keyframes wipe{50%{opacity:1}}
+.controls{display:flex;align-items:center;gap:10px;margin-top:12px;direction:ltr}
+.cbtn{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid #3a4766;background:transparent;color:#fff;font-size:1rem;cursor:pointer;display:grid;place-items:center;padding:0}
+.cbtn:hover{background:#1c2744}
+.prog{position:relative;flex:1;height:6px;background:#2a3553;border-radius:3px;cursor:pointer}
+.prog::before{content:"";position:absolute;inset:-8px 0}
+.prog .fill{position:absolute;inset:0 auto 0 0;width:0;background:#fff;border-radius:3px}
+.prog .dot{position:absolute;top:-2px;width:10px;height:10px;border-radius:50%;background:#6b7aa1}
+.voice{margin-top:12px;color:#b8c2d9;text-align:center;font-size:.9rem}
+.voice label{cursor:pointer;text-decoration:underline}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.flip{perspective:1000px;height:230px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s ease;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(20,33,61,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center}
+.face .ic{font-size:2.4rem}
+.face h3{font-size:1.35rem}
+.face .tap{font-size:.85rem;color:var(--muted)}
+.back{transform:rotateY(180deg);background:var(--blue);color:#fff;border-color:var(--blue);font-size:1.05rem}
+.quizbox{max-width:720px;margin:auto}
+.quiz{text-align:center;padding:36px}
+.form{display:grid;gap:12px;grid-template-columns:1fr 1fr;text-align:start;margin:18px 0 22px}
+.form .full{grid-column:1/-1}
+.form input,.form select{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid var(--line);width:100%;background:#fff;color:var(--ink)}
+.form input:focus,.form select:focus{outline:2px solid var(--blue);outline-offset:1px}
+.slimebar{height:6px;border-radius:3px;background:var(--alt);overflow:hidden;margin-bottom:10px}
+.slimebar div{height:100%;width:0;background:var(--blue);transition:width .4s ease}
+.stars{display:none}
+.qimg{font-size:3.2rem;line-height:1;margin:18px 0 8px;animation:qin .4s ease}
+@keyframes qin{from{opacity:0;transform:translateY(6px)}}
+.qtext{font-family:'Libre Baskerville','Amiri',Georgia,serif;font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.4;min-height:2.8em}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.ans{font:inherit;font-weight:700;font-size:1.05rem;border:1px solid var(--line);border-radius:12px;padding:14px 6px;cursor:pointer;background:#fff;color:var(--ink);transition:border-color .15s,background .15s}
+.ans span{display:block;font-size:1.5rem;margin-bottom:2px}
+.ans:hover{border-color:var(--blue);background:#f3f7fd}
+.result{border-radius:14px;padding:26px;color:#fff}
+.result h3{font-size:1.7rem}
+.result p{font-size:1.05rem;margin-bottom:0}
+.result.low{background:var(--green)}.result.mid{background:var(--amber)}.result.high{background:var(--red)}
+.result .big{font-size:2.6rem;line-height:1;margin-bottom:10px}
+.small{font-size:.9rem;color:var(--muted)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.chip{font:inherit;font-size:.92rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:5px 14px;background:#fff;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#map{height:460px;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(20,33,61,.08);z-index:1}
+.pin{line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.places{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.places li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;gap:14px;align-items:center}
+.places li b{display:block}
+.places li .go{margin-inline-start:auto;white-space:nowrap}
+.sos{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.inst{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:8px}
+.inst .card{padding:18px 20px;display:flex;flex-direction:column;gap:6px;box-shadow:none}
+.tag{align-self:flex-start;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:700}
+.tag.diab{background:#e3ecf8;color:var(--blue-d)}.tag.asso{background:#f6e7e2;color:var(--accent)}
+.inst .card b{font-size:1.02rem;line-height:1.35}
+.inst .card span:not(.tag){color:var(--muted)}
+.inst .card .btn{margin-top:auto;align-self:flex-start}
+.tips .tip{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;font-weight:500}
+.tips .tip div{font-size:2.2rem;margin-bottom:8px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start}
+th{background:var(--ink);color:#fff;font-weight:700}
+.pill{padding:2px 10px;border-radius:99px;color:#fff;font-weight:700;font-size:.82rem}
+.pill.low{background:var(--green)}.pill.mid{background:var(--amber)}.pill.high{background:var(--red)}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 16px;font-weight:700}
+footer{background:var(--dark);color:#c9d1e3;text-align:center;padding:40px 22px;font-size:.95rem}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero{padding:56px 0}}
+@media(max-width:760px){.links{display:none}.form{grid-template-columns:1fr}.answers{gap:8px}.ans{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span class="ring"></span>Sup’Sokker</div>
+  <div class="links">
+    <a href="#tv" data-i="navTv"></a><a href="#learn" data-i="navLearn"></a><a href="#quiz" data-i="navQuiz"></a>
+    <a href="#map-s" data-i="navMap"></a><a href="#teacher" data-i="navTeacher"></a>
+  </div>
+  <div class="lang"><button data-l="tn">تونسي</button><button data-l="ar">عربي</button><button data-l="fr">FR</button></div>
+  <a href="index.html?choose" title="Kids / Adults" style="border:1px solid #e3e7ee;border-radius:8px;padding:3px 10px;color:#5b6478;text-decoration:none;font-weight:700;font-size:.9rem">⇄</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow" data-i="heroEyebrow"></div>
+      <h1 data-i="heroTitle"></h1>
+      <p class="sub" data-i="heroSub"></p>
+      <div class="cta"><a class="btn" href="#quiz" data-i="ctaQuiz"></a><a class="btn white" href="#tv" data-i="ctaTv"></a></div>
+    </div>
+    <div class="facts card">
+      <div class="fact"><b data-i="f1n"></b><span data-i="f1"></span></div>
+      <div class="fact"><b data-i="f2n"></b><span data-i="f2"></span></div>
+      <div class="fact" style="border:0"><b data-i="f3n"></b><span data-i="f3"></span></div>
+      <small><a href="https://www.leconomistemaghrebin.com/2024/11/17/1340-enfants-touches-par-le-diabete-de-type-1-urgence-de-sensibiliser-les-parents/" target="_blank" rel="noopener" data-i="fSrc"></a></small>
+    </div>
+  </div>
+</header>
+
+
+<section id="tv" class="bg-slime">
+  <div class="wrap">
+    <div class="sec-title"><div class="sticker" data-i="tvSticker"></div><br><h2 class="stroke" data-i="tvTitle"></h2></div>
+    <div class="tv">
+      <div class="screen" id="screen">
+        <div class="chapter" id="chapter"></div>
+        <div class="caption" id="caption"></div>
+        <div class="wipe" id="wipe"></div>
+        <div class="overlay" id="overlay">
+          <div class="bigplay"><svg viewBox="0 0 40 46"><path d="M4 4 L36 23 L4 42Z" fill="#fff" stroke="#1a1033" stroke-width="5" stroke-linejoin="round"/></svg></div>
+          <b id="overlayTxt" data-i="play"></b>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="cbtn" id="ppBtn" aria-label="play">▶</button>
+        <button class="cbtn" id="rsBtn" aria-label="restart">↺</button>
+        <div class="prog" id="prog"><div class="fill" id="fill"></div></div>
+        <button class="cbtn" id="muteBtn" aria-label="mute">🔊</button>
+      </div>
+      <div class="voice"><span id="voiceState"></span> · <label><input type="file" id="voiceFile" accept="audio/*" hidden><span data-i="loadVoice"></span></label></div>
+    </div>
+  </div>
+</section>
+<audio id="vo" src="voiceover.mp3" preload="auto"></audio>
+
+<section id="learn" class="bg-yellow">
+  <div class="wrap">
+    <div class="sec-title"><div class="sticker" data-i="learnSticker"></div><br><h2 class="stroke" data-i="learnTitle"></h2></div>
+    <div class="grid" id="flips"></div>
+  </div>
+</section>
+
+<section id="quiz" class="bg-purple">
+  <div class="wrap">
+    <div class="sec-title"><div class="sticker" data-i="quizSticker"></div><br><h2 class="stroke" data-i="quizTitle"></h2></div>
+    <div class="quizbox">
+      <div class="quiz card">
+        <div id="qStart">
+          <p style="font-weight:800;font-size:1.15rem;margin-top:0" data-i="quizIntro"></p>
+          <div class="form">
+            <input id="fName" data-ph="fName"><input id="fAge" type="number" min="5" max="14" data-ph="fAge">
+            <input id="fSchool" data-ph="fSchool"><input id="fClass" data-ph="fClass">
+            <select id="fWho" class="full"><option value="kid" data-i="whoKid"></option><option value="parent" data-i="whoParent"></option></select>
+          </div>
+          <button class="btn slime" id="startBtn" data-i="startBtn"></button>
+          <p class="small" data-i="privacy"></p>
+        </div>
+        <div id="qRun" class="hide">
+          <div class="slimebar"><div id="bar"></div></div>
+          <div class="small" id="qCount"></div>
+          <div class="stars" id="stars"></div>
+          <div class="qimg" id="qImg"></div>
+          <div class="qtext" id="qText"></div>
+          <div class="answers">
+            <button class="ans y" data-a="2"><span>👍</span><i data-i="yes"></i></button>
+            <button class="ans s" data-a="1"><span>🤔</span><i data-i="sometimes"></i></button>
+            <button class="ans n" data-a="0"><span>👎</span><i data-i="no"></i></button>
+          </div>
+          <p><button class="btn white sm" id="backBtn" data-i="back"></button></p>
+        </div>
+        <div id="qDone" class="hide">
+          <div class="result" id="resBox"><div class="big" id="resImg"></div><h3 id="resTitle"></h3><p id="resText"></p></div>
+          <p class="small" data-i="disclaimer"></p>
+          <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <button class="btn cyan" id="againBtn" data-i="again"></button>
+            <a class="btn" href="#map-s" data-i="findDoc"></a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="map-s" class="bg-cyan">
+  <div class="wrap">
+    <div class="sec-title"><div class="sticker" data-i="mapSticker"></div><br><h2 class="stroke" data-i="mapTitle"></h2></div>
+    <p style="text-align:center"><button class="btn pink" id="locBtn" data-i="locBtn"></button></p>
+    <div class="chips" id="chips"></div>
+    <p style="text-align:center;font-weight:800" id="mapStatus"></p>
+    <div id="map"></div>
+    <ul class="places" id="places"></ul>
+    <div class="sos">
+      <a class="btn pink sm" href="tel:190">🚑 SAMU 190</a>
+      <a class="btn pink sm" href="tel:198">🚒 198</a>
+    </div>
+    <div class="sec-title" style="margin:50px 0 0"><h2 class="stroke" style="font-size:2.2rem" data-i="instTitle"></h2></div>
+    <div class="inst" id="inst"></div>
+    <p class="small" style="text-align:center;margin-top:18px" data-i="instNote"></p>
+  </div>
+</section>
+
+<section id="tips" class="bg-alt tips">
+  <div class="wrap">
+    <div class="sec-title"><h2 class="stroke" data-i="tipsTitle"></h2></div>
+    <div class="grid" id="tipsGrid"></div>
+  </div>
+</section>
+
+<section id="teacher">
+  <div class="wrap">
+    <div class="sec-title"><div class="sticker" data-i="teacherSticker"></div><br><h2 class="stroke" data-i="teacherTitle"></h2></div>
+    <p style="text-align:center;font-weight:700" data-i="teacherSub"></p>
+    <div class="stats" id="stats"></div>
+    <div style="overflow-x:auto"><table id="tbl"></table></div>
+    <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px">
+      <button class="btn cyan" id="csvBtn" data-i="csv"></button>
+      <button class="btn white" id="clearBtn" data-i="clear"></button>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <span data-i="footer"></span>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+/* ==================== CONTENT (edit here) ==================== */
+const T = c => `<img class="e" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/${c}.svg" alt="">`;
+
+// DEMO questions — replace with the doctor's validated list. w = weight
+const QUESTIONS = [
+  {k:'thirst',icon:'1f964',w:3,ar:'هل تشعر بالعطش كثيراً حتى بعد أن تشرب الماء؟',fr:"As-tu très souvent soif, même après avoir bu ?",tn:'تحس روحك عطشان برشا حتى كي تشرب الماء؟'},
+  {k:'pee',icon:'1f6bd',w:3,ar:'هل تذهب إلى الحمّام لتتبوّل أكثر من العادة؟',fr:"Vas-tu faire pipi beaucoup plus souvent que d'habitude ?",tn:'تمشي للتوالات تبول أكثر من العادة؟'},
+  {k:'night',icon:'1f319',w:2,ar:'هل تستيقظ في الليل لتذهب إلى الحمّام، أو تبلّل الفراش؟',fr:'Te réveilles-tu la nuit pour faire pipi, ou mouilles-tu ton lit ?',tn:'تقوم في الليل باش تبول، ولا تبول في الفرش؟'},
+  {k:'hunger',icon:'1f354',w:2,ar:'هل تشعر بالجوع كثيراً حتى بعد الأكل؟',fr:'As-tu très faim, même juste après avoir mangé ?',tn:'تجوع برشا حتى كي تكمّل تاكل؟'},
+  {k:'weight',icon:'2696',w:3,ar:'هل لاحظت أنت أو عائلتك أنك نحفت دون سبب؟',fr:'Toi ou ta famille, avez-vous remarqué que tu as maigri sans raison ?',tn:'لاحظت إنت ولا عايلتك إنك ضعفت بلا سبب؟'},
+  {k:'tired',icon:'1f634',w:2,ar:'هل تشعر بالتعب والنعاس كثيراً في القسم؟',fr:'Es-tu souvent très fatigué(e) ou endormi(e) en classe ?',tn:'تحس روحك فشلان وتجيك النعسة برشا في القسم؟'},
+  {k:'eyes',icon:'1f453',w:1,ar:'هل تصبح الكتابة على السبورة ضبابية أحياناً؟',fr:'Est-ce que le tableau devient parfois flou ?',tn:'ساعات الكتيبة على السبورة ما تبانش مليح؟'},
+  {k:'wound',icon:'1fa79',w:1,ar:'هل تأخذ الجروح الصغيرة وقتاً طويلاً لتشفى؟',fr:'Tes petites blessures mettent-elles longtemps à guérir ?',tn:'الجرح الصغير يطوّل باش يبرا؟'},
+  {k:'tummy',icon:'1f922',w:2,ar:'هل تشعر بألم في البطن أو برغبة في التقيؤ؟',fr:'As-tu souvent mal au ventre ou envie de vomir ?',tn:'يوجعك كرشك ولا تحب ترجّع؟'},
+  {k:'mood',icon:'1f620',w:1,ar:'هل تغضب أو تتضايق بسرعة هذه الأيام؟',fr:'Es-tu vite énervé(e) ces derniers temps ?',tn:'ولّيت تتقلق وتتنرفز بالزربة هالأيامات؟'},
+  {k:'family',icon:'1f46a',w:2,ar:'هل يوجد شخص في عائلتك مصاب بالسكري؟',fr:"Quelqu'un dans ta famille a-t-il du diabète ?",tn:'فما حد في عايلتك عندو السكّر؟'},
+];
+
+// Cartoon script [startSecond, derja, arabic, french] — the voice-over must follow these timings
+const DUR = 72;
+const SCRIPT = [
+  [0,  'عسلامة لكم الكل! أنا حلّوة، قطعة سكّر صغيرة.','مرحباً بالجميع! أنا حلّوة، قطعة سكر صغيرة.',"Bonjour à tous ! Moi c'est Hlouwa, un petit morceau de sucre."],
+  [4.5,'اليوم باش نحكيلكم حكاية على بدنكم… وعلى مرض اسمو السكّر.','اليوم سأحكي لكم قصة عن أجسامكم… وعن مرض اسمه السكري.',"Aujourd'hui, je vais vous raconter une histoire sur votre corps… et sur le diabète."],
+  [9,  'كي تاكلو الخبز والغلّة، الماكلة تتحوّل في بدنكم لسكّر صغير صغير.','عندما تأكلون الخبز والفواكه، يتحول الطعام في أجسامكم إلى سكر صغير.','Quand vous mangez du pain et des fruits, ils se transforment en tout petits sucres.'],
+  [14.5,'السكّر يمشي في الدم كيف الكراهب في الثنية… باش يعطيكم الطاقة!','يسير السكر في الدم مثل السيارات في الطريق… ليعطيكم الطاقة!',"Le sucre voyage dans le sang comme des voitures sur la route… pour vous donner de l'énergie !"],
+  [21, 'أما باش يدخل للخلايا، السكّر يستحق مفتاح سحري اسمو الأنسولين.','لكن ليدخل إلى الخلايا، يحتاج السكر إلى مفتاح سحري اسمه الأنسولين.',"Mais pour entrer dans les cellules, le sucre a besoin d'une clé magique : l'insuline."],
+  [27, 'المفتاح يحلّ الباب… السكّر يدخل… والبدن يتعبّى طاقة! يعيشك يا أنسولين!','المفتاح يفتح الباب… السكر يدخل… والجسم يمتلئ طاقة! شكراً يا أنسولين!',"La clé ouvre la porte… le sucre entre… et le corps se remplit d'énergie ! Merci l'insuline !"],
+  [33, 'أما ساعات، المفتاح يغيب… والباب يقعد مسكّر.','لكن أحياناً، يغيب المفتاح… ويبقى الباب مغلقاً.','Mais parfois, la clé disparaît… et la porte reste fermée.'],
+  [37.5,'السكّر يتلمّ في الدم… وياسين يولّي عطشان برشا،','يتجمع السكر في الدم… ويشعر ياسين بعطش شديد،',"Le sucre s'accumule dans le sang… et Yassine a très, très soif,"],
+  [42, 'يمشي للتوالات ياسر، يجوع ديما، ويحس روحو فشلان.','يذهب إلى الحمّام كثيراً، يجوع دائماً، ويشعر بالتعب.','il va souvent aux toilettes, il a toujours faim, et il se sent tout fatigué.'],
+  [46.5,'هاذوما علامات… لازم ما نسكتوش عليهم!','هذه علامات… يجب ألّا نسكت عنها!','Ce sont des signes… il ne faut pas les garder pour soi !'],
+  [50, 'ياسين حكى لأمّو وللمعلّمة، ومشاو للطبيب.','أخبر ياسين أمّه ومعلّمته، وذهبوا إلى الطبيب.','Yassine en a parlé à sa maman et à sa maîtresse, et ils sont allés chez le docteur.'],
+  [54, 'الطبيب عمل تست صغير بقطرة دم من الصبع… ما وجعش برشا!','أجرى الطبيب اختباراً صغيراً بقطرة دم من الإصبع… لم يؤلمه كثيراً!',"Le docteur a fait un petit test avec une goutte de sang au doigt… ça ne fait presque pas mal !"],
+  [58, 'وتوّا ياسين يعرف كيفاش يتداوى… وولّى بطل!','والآن يعرف ياسين كيف يتعالج… وأصبح بطلاً!',"Maintenant Yassine sait comment se soigner… c'est un super-héros !"],
+  [62, 'اشربو الماء، العبو برشا، وكولو صحّي.','اشربوا الماء، العبوا كثيراً، وكلوا طعاماً صحياً.',"Buvez de l'eau, jouez beaucoup et mangez sainement."],
+  [66, 'وكان تلاحظو علامة من هاذوما… استشيرو الطبيب بكري! الكشف المبكر ينقذ.','وإذا لاحظتم إحدى هذه العلامات… استشيروا الطبيب مبكراً! الكشف المبكر ينقذ.','Et si vous remarquez un de ces signes… consultez tôt ! Le dépistage précoce sauve.'],
+];
+
+// General hospitals (approximate coordinates — verify before production)
+const HOSPITALS = [
+  ['CHU Habib Bourguiba – Sfax',34.7380,10.7460],['CHU Sahloul – Sousse',35.8370,10.5920],['CHU Tahar Sfar – Mahdia',35.5050,11.0560],
+  ['Hôpital Régional – Bizerte',37.2740,9.8650],['Hôpital Régional – Nabeul',36.4510,10.7350],['Hôpital Ibn El Jazzar – Kairouan',35.6780,10.0960],
+  ['Hôpital Régional – Gabès',33.8880,10.0980],['Hôpital Régional – Gafsa',34.4250,8.7840],['Hôpital Régional – Médenine',33.3550,10.5050],
+  ['Hôpital Régional – Jendouba',36.5010,8.7800],['Hôpital Régional – Le Kef',36.1740,8.7090],['Hôpital Régional – Kasserine',35.1700,8.8300],
+  ['Hôpital Régional – Tozeur',33.9200,8.1330],
+];
+// Diabetes-specific centres & associations (coords approximate; ll:null = not placed on the map)
+const INSTITUTES = [
+  {n:'INNTA – Institut National de Nutrition (Zouhair Kallel)',c:'Tunis',t:'diab',ll:[36.8037,10.1596],
+   d:{ar:'مركز مرجعي للسكري والتغذية – استشارات السكري',tn:'مركز مرجعي للسكّر والماكلة الصحية',fr:'Centre de référence : consultations de diabétologie et nutrition'}},
+  {n:"Hôpital d'Enfants Béchir Hamza",c:'Tunis',t:'diab',ll:[36.8048,10.1588],
+   d:{ar:'مستشفى الأطفال – متابعة سكري الأطفال',tn:'سبيطار الصغار – متابعة سكّر الصغار',fr:"Hôpital pour enfants – suivi du diabète de l'enfant"}},
+  {n:'Endocrinologie-Diabétologie – Hôpital La Rabta',c:'Tunis',t:'diab',ll:[36.8072,10.1507],d:{ar:'قسم الغدد الصمّاء والسكري',fr:"Service d'endocrinologie et diabétologie"}},
+  {n:'Endocrinologie – CHU Charles Nicolle',c:'Tunis',t:'diab',ll:[36.8027,10.1625],d:{ar:'قسم الغدد الصمّاء والسكري',fr:"Service d'endocrinologie et diabétologie"}},
+  {n:"Endocrinologie-Diabétologie – Hôpital Militaire Principal d'Instruction",c:'Tunis',t:'diab',ll:[36.7955,10.1690],d:{ar:'قسم الغدد الصمّاء والسكري',fr:"Service d'endocrinologie et diabétologie"}},
+  {n:'Endocrinologie – CHU Farhat Hached',c:'Sousse',t:'diab',ll:[35.8295,10.6310],d:{ar:'قسم الغدد الصمّاء والسكري',fr:"Service d'endocrinologie et diabétologie"}},
+  {n:'Endocrinologie – CHU Fattouma Bourguiba',c:'Monastir',t:'diab',ll:[35.7660,10.8240],
+   d:{ar:'قسم الغدد والسكري + تثقيف علاجي للمرضى',tn:'قسم السكّر + يعلّمو المرضى كيفاش يتداواو',fr:'Endocrinologie + éducation thérapeutique du patient'}},
+  {n:'Endocrinologie – CHU Hédi Chaker',c:'Sfax',t:'diab',ll:[34.7420,10.7500],d:{ar:'قسم الغدد الصمّاء والسكري',fr:"Service d'endocrinologie et diabétologie"}},
+  {n:'STEDIAM – Société Tunisienne d’Endocrinologie, Diabète et Maladies Métaboliques',c:'Tunis',t:'asso',ll:null,
+   d:{ar:'أطلقت أول سجل وطني لسكري النوع الأول (0–25 سنة)',tn:'عملت أول سجل وطني لسكّر النوع الأول (0–25 عام)',fr:'A lancé le 1er registre national du diabète de type 1 (0–25 ans)'}},
+  {n:'ASEDIACT – Association des endocrinologues-diabétologues du Centre',c:'Sousse / Centre',t:'asso',ll:null,
+   d:{ar:'جمعية أطباء السكري بالوسط – وقاية وتوعية',fr:'Prévention et prise en charge du diabète au Centre'}},
+  {n:'Association des Endocrinologues-Diabétologues de Sfax',c:'Sfax',t:'asso',ll:null,
+   d:{ar:'حملات كشف وتوعية بالسكري',tn:'حملات كشف وتوعية على السكّر',fr:'Campagnes de dépistage et de sensibilisation'}},
+];
+
+/* ==================== TEXTS ==================== */
+const TXT = {
+ tn:{navTv:'الكرتون',navLearn:'نتعلّمو',navQuiz:'التست',navMap:'الخريطة',navTeacher:'المعلّم',
+  heroTitle:'<span class="w">أنا</span> <span class="w">بطل</span> <span class="w">صحّتي!</span>',heroSub:'تفرّج على الكرتون، العب التست، واعرف كيفاش تحافظ على بدنك!',ctaTv:'📺 تفرّج',ctaQuiz:'🎮 العب التست',
+  marquee:['💧 اشرب الماء','⚽ العب كل نهار','🍎 كول الغلّة','😴 ارقد بكري','🗣️ قول للكبار'],
+  tvSticker:'حلقة جديدة!',tvTitle:'تلفزة حلّوة',play:'تفرّج!',replay:'نعاودو؟',loadVoice:'🎙️ حطّ صوتك (mp3)',voiceOk:'🔊 الصوت جاهز',voiceNo:'🔇 ما فماش صوت (كان الكتيبة)',
+  chapters:['عسلامة','الماكلة ولّات سكّر','المفتاح السحري','كي يغيب المفتاح','عند الطبيب','أبطال صحّتنا'],
+  learnSticker:'دوس على الكارطة!',learnTitle:'شنوّة السكّر؟',tap:'👆 دوس',
+  flips:[['cube','السكّر = طاقة','الماكلة تولّي سكّر صغير يعطي لبدنك الطاقة باش تلعب وتقرا.'],['key','الأنسولين = المفتاح','الأنسولين كيف المفتاح، يحلّ الباب للسكّر باش يدخل للخلايا.'],['drop','من غير مفتاح…','السكّر يقعد في الدم، تولّي عطشان وفشلان. هذا هو مرض السكّر.'],['apple','تنجم تقعد بطل!','مع الطبيب والدواء، الصغار اللي عندهم السكّر يلعبو ويقراو كيف الناس الكل.']],
+  quizSticker:'11 سؤال برك',quizTitle:'تست البطل',quizIntro:'عمّر المعلومات (بعاونة الكبار كان تحب) ومبعد جاوب على الأسئلة.',
+  fName:'الإسم',fAge:'العمر',fSchool:'المدرسة',fClass:'القسم',whoKid:'أنا التلميذ',whoParent:'أنا الولي / المعلّم',
+  startBtn:'🚀 نبداو',privacy:'🔒 الأجوبة تقعد كان على هالجهاز.',hi:'عسلامة! أنا حلّوة 👋',cheer:['برافو!','يعيشك!','هايل!','كمّل!','باهي برشا!'],
+  yes:'إيه',sometimes:'ساعات',no:'لا',back:'← نرجع',q:'سؤال',
+  low_t:'برافو! 🎉',low:'كل شي يبان لاباس. كمّل اشرب الماء، اجري، وكول الغلّة!',
+  mid_t:'خلّينا نتأكدو',mid:'قول لبوك وأمّك وللفرملية متاع المدرسة. الطبيب ينجم يعمل تست صغير باش نتطمّنو.',
+  high_t:'مهم: لازم طبيب',high:'لازم طبيب المدرسة يشوفك قريب. تست صغير بقطرة دم من الصبع يعطينا الجواب بالزربة. إنت بطل شجاع!',
+  disclaimer:'⚠️ هالتست موش تشخيص طبي، كان يعاون الأطبّاء باش يعرفو شكون يفحصو الأول.',again:'تلميذ آخر',findDoc:'📍 أقرب طبيب',
+  mapSticker:'وين نمشيو؟',mapTitle:'أقرب طبيب ولا سبيطار',locBtn:'📍 وين أنا؟',
+  locating:'قاعدين نلوّجو على بلاصتك…',locErr:'ما نجمناش نعرفو بلاصتك. هاذوما البلايص الكبار.',searching:'قاعدين نلوّجو على الأطبّاء القريبين…',found:'هاذي أقرب البلايص ليك:',
+  you:'إنت هوني!',go:'الثنية',km:'كم',chips:{all:'الكل',diab:'💙 مراكز السكّر',hosp:'🏥 سبيطارات',near:'🩺 أطبّاء قريبين'},
+  instTitle:'💙 مراكز وجمعيات السكّر',onMap:'📍 على الخريطة',tagDiab:'مركز سكّر',tagAsso:'جمعية',instNote:'البلايص تقريبية — لازم نتأكدو منها قبل ما ننشرو.',
+  tipsTitle:'نصايح الأبطال',
+  tips:[['1f4a7','اشرب الماء عوض الغازوز'],['26bd','العب وتحرّك ساعة كل نهار'],['1f34a','غلّة وخضرة في كل ماكلة'],['1f6cc','ارقد بكري 9 سوايع'],['1f36d','الحلو شوية برك'],['1f5e3','قول للكبار كان تحس روحك موش لاباس']],
+  teacherSticker:'للكبار برك',teacherTitle:'لوحة المعلّم والطبيب',teacherSub:'نتايج التستات على هالجهاز — الأحمر الأول للفحص.',
+  thName:'الإسم',thAge:'العمر',thSchool:'المدرسة',thClass:'القسم',thScore:'النقاط',thLevel:'المستوى',thDate:'التاريخ',
+  sTotal:'المجموع',sHigh:'أولوية',sMid:'متابعة',sLow:'لاباس',empty:'ما فما حتى نتيجة توّا.',
+  lvl:{low:'لاباس',mid:'متابعة',high:'أولوية'},csv:'⬇️ Excel (CSV)',clear:'🗑️ فسّخ',confirm:'نفسخو النتايج الكل؟',
+  footer:'Sup’Sokker Kids — مبادرة توعية بسكّر الصغار في المدارس الابتدائية 🇹🇳 · نسخة تجريبية'},
+ ar:{navTv:'الكرتون',navLearn:'نتعلّم',navQuiz:'الاختبار',navMap:'الخريطة',navTeacher:'المعلّم',
+  heroTitle:'<span class="w">أنا</span> <span class="w">بطل</span> <span class="w">صحتي!</span>',heroSub:'شاهد الرسوم المتحركة، العب الاختبار، وتعلّم كيف تحافظ على جسمك!',ctaTv:'📺 شاهد',ctaQuiz:'🎮 العب الاختبار',
+  marquee:['💧 اشرب الماء','⚽ العب كل يوم','🍎 كُل الفواكه','😴 نم باكراً','🗣️ أخبر الكبار'],
+  tvSticker:'حلقة جديدة!',tvTitle:'تلفاز حلّوة',play:'شاهد!',replay:'نعيد؟',loadVoice:'🎙️ أضف صوتك (mp3)',voiceOk:'🔊 الصوت جاهز',voiceNo:'🔇 لا يوجد صوت (ترجمة فقط)',
+  chapters:['مرحباً','الطعام يصبح سكراً','المفتاح السحري','عندما يغيب المفتاح','عند الطبيب','أبطال صحتنا'],
+  learnSticker:'اضغط على البطاقة!',learnTitle:'ما هو السكري؟',tap:'👆 اضغط',
+  flips:[['cube','السكر = طاقة','الأكل يتحول إلى سكر صغير يعطي جسمك الطاقة لتلعب وتدرس.'],['key','الأنسولين = المفتاح','الأنسولين مثل مفتاح يفتح باب الخلايا ليدخلها السكر.'],['drop','بدون مفتاح…','يبقى السكر في الدم، فتشعر بالعطش والتعب. هذا هو السكري.'],['apple','يمكنك أن تبقى بطلاً!','مع الطبيب والدواء، الأطفال المصابون بالسكري يلعبون ويدرسون مثل الجميع.']],
+  quizSticker:'11 سؤالاً فقط',quizTitle:'اختبار البطل',quizIntro:'املأ المعلومات (بمساعدة الكبار إن أردت) ثم أجب عن الأسئلة.',
+  fName:'الاسم',fAge:'العمر',fSchool:'المدرسة',fClass:'القسم',whoKid:'أنا التلميذ',whoParent:'أنا الولي / المعلّم',
+  startBtn:'🚀 لنبدأ',privacy:'🔒 تبقى الإجابات على هذا الجهاز فقط.',hi:'مرحباً! أنا حلّوة 👋',cheer:['أحسنت!','رائع!','ممتاز!','واصل!','جميل جداً!'],
+  yes:'نعم',sometimes:'أحياناً',no:'لا',back:'← رجوع',q:'سؤال',
+  low_t:'رائع! 🎉',low:'كل شيء يبدو جيداً. واصل شرب الماء، والجري، وأكل الفواكه!',
+  mid_t:'لنتأكد معاً',mid:'أخبر والديك وممرّض(ة) المدرسة. قد يقوم الطبيب باختبار صغير للاطمئنان.',
+  high_t:'مهم: زيارة الطبيب',high:'يجب أن يراك طبيب المدرسة قريباً. اختبار صغير بقطرة دم من الإصبع يعطي الجواب بسرعة. أنت بطل شجاع!',
+  disclaimer:'⚠️ هذا الاختبار ليس تشخيصاً طبياً، هو فقط يساعد الأطباء على معرفة من يجب فحصه أولاً.',again:'تلميذ آخر',findDoc:'📍 أقرب طبيب',
+  mapSticker:'إلى أين نذهب؟',mapTitle:'أقرب طبيب أو مستشفى',locBtn:'📍 أين أنا؟',
+  locating:'جاري البحث عن موقعك…',locErr:'لم نتمكن من معرفة موقعك. نعرض الأماكن الكبرى.',searching:'نبحث عن الأطباء القريبين…',found:'هذه أقرب الأماكن إليك:',
+  you:'أنت هنا!',go:'الطريق',km:'كم',chips:{all:'الكل',diab:'💙 مراكز السكري',hosp:'🏥 مستشفيات',near:'🩺 أطباء قريبون'},
+  instTitle:'💙 مراكز وجمعيات السكري',onMap:'📍 على الخريطة',tagDiab:'مركز سكري',tagAsso:'جمعية',instNote:'المواقع تقريبية — يجب التحقق منها قبل النشر.',
+  tipsTitle:'نصائح الأبطال',
+  tips:[['1f4a7','اشرب الماء بدل المشروبات الغازية'],['26bd','العب وتحرّك ساعة كل يوم'],['1f34a','فواكه وخضر في كل وجبة'],['1f6cc','نم باكراً 9 ساعات'],['1f36d','الحلويات قليلاً فقط'],['1f5e3','أخبر الكبار إذا شعرت بتعب غريب']],
+  teacherSticker:'للكبار فقط',teacherTitle:'لوحة المعلّم والطبيب',teacherSub:'نتائج الاختبارات على هذا الجهاز — الأحمر أولاً للفحص.',
+  thName:'الاسم',thAge:'العمر',thSchool:'المدرسة',thClass:'القسم',thScore:'النقاط',thLevel:'المستوى',thDate:'التاريخ',
+  sTotal:'المجموع',sHigh:'أولوية',sMid:'متابعة',sLow:'سليم',empty:'لا توجد نتائج بعد.',
+  lvl:{low:'سليم',mid:'متابعة',high:'أولوية'},csv:'⬇️ Excel (CSV)',clear:'🗑️ مسح',confirm:'مسح كل النتائج؟',
+  footer:'Sup’Sokker Kids — مبادرة للتوعية بسكري الأطفال في المدارس الابتدائية 🇹🇳 · نسخة تجريبية'},
+ fr:{navTv:'Dessin animé',navLearn:'Apprendre',navQuiz:'Quiz',navMap:'Carte',navTeacher:'Enseignant',
+  heroTitle:'<span class="w">Héros</span> <span class="w">de ma</span> <span class="w">santé !</span>',heroSub:'Regarde le dessin animé, joue au quiz et apprends à prendre soin de ton corps !',ctaTv:'📺 Regarder',ctaQuiz:'🎮 Jouer au quiz',
+  marquee:["💧 Bois de l'eau",'⚽ Bouge chaque jour','🍎 Mange des fruits','😴 Dors tôt','🗣️ Parle aux grands'],
+  tvSticker:'Nouvel épisode !',tvTitle:'Hlouwa TV',play:'Regarder !',replay:'On recommence ?',loadVoice:'🎙️ Ajouter ta voix (mp3)',voiceOk:'🔊 Voix prête',voiceNo:'🔇 Pas de voix (sous-titres seulement)',
+  chapters:['Salut !','La nourriture devient sucre','La clé magique','Quand la clé manque','Chez le docteur','Héros de notre santé'],
+  learnSticker:'Touche les cartes !',learnTitle:"C'est quoi le diabète ?",tap:'👆 Touche',
+  flips:[['cube','Sucre = énergie',"Ce que tu manges devient du sucre qui donne à ton corps l'énergie pour jouer et apprendre."],['key','Insuline = la clé',"L'insuline est une clé qui ouvre la porte des cellules pour laisser entrer le sucre."],['drop','Sans la clé…',"Le sucre reste dans le sang : on a très soif et on est fatigué. C'est le diabète."],['apple','Tu restes un héros !','Avec le docteur et le traitement, les enfants diabétiques jouent et apprennent comme tout le monde.']],
+  quizSticker:'Seulement 11 questions',quizTitle:'Le quiz du héros',quizIntro:"Remplis les infos (avec l'aide d'un adulte si tu veux) puis réponds aux questions.",
+  fName:'Prénom',fAge:'Âge',fSchool:'École',fClass:'Classe',whoKid:"Je suis l'élève",whoParent:'Je suis parent / enseignant',
+  startBtn:"🚀 C'est parti",privacy:'🔒 Les réponses restent uniquement sur cet appareil.',hi:"Salut ! Moi c'est Hlouwa 👋",cheer:['Bravo !','Super !','Génial !','Continue !','Trop fort !'],
+  yes:'Oui',sometimes:'Parfois',no:'Non',back:'← Retour',q:'Question',
+  low_t:'Super ! 🎉',low:"Tout a l'air bien. Continue à boire de l'eau, bouger et manger des fruits !",
+  mid_t:'Vérifions ensemble',mid:"Parles-en à tes parents et à l'infirmier(ère) de l'école. Le docteur pourra faire un petit test pour être sûr.",
+  high_t:'Important : voir le docteur',high:'Le médecin scolaire doit te voir bientôt. Un tout petit test avec une goutte de sang au doigt donne la réponse très vite. Tu es un héros courageux !',
+  disclaimer:"⚠️ Ce quiz n'est pas un diagnostic médical : il aide seulement les médecins à savoir qui examiner en premier.",again:'Élève suivant',findDoc:'📍 Médecin proche',
+  mapSticker:'On va où ?',mapTitle:"Le médecin ou l'hôpital le plus proche",locBtn:'📍 Où suis-je ?',
+  locating:'Recherche de ta position…',locErr:'Position introuvable. Voici les grands centres.',searching:'Recherche des médecins proches…',found:'Les lieux les plus proches :',
+  you:'Tu es ici !',go:'Itinéraire',km:'km',chips:{all:'Tout',diab:'💙 Centres diabète',hosp:'🏥 Hôpitaux',near:'🩺 Médecins proches'},
+  instTitle:'💙 Centres et associations du diabète',onMap:'📍 Sur la carte',tagDiab:'Centre diabète',tagAsso:'Association',instNote:'Emplacements approximatifs — à vérifier avant diffusion.',
+  tipsTitle:'Les conseils des héros',
+  tips:[['1f4a7',"Bois de l'eau plutôt que du soda"],['26bd','Bouge et joue 1 heure par jour'],['1f34a','Fruits et légumes à chaque repas'],['1f6cc','Dors tôt : 9 heures'],['1f36d','Les bonbons : juste un peu'],['1f5e3','Dis-le aux adultes si tu te sens bizarre']],
+  teacherSticker:'Pour les grands',teacherTitle:'Tableau enseignant / médecin',teacherSub:'Résultats enregistrés sur cet appareil — rouge = à examiner en priorité.',
+  thName:'Prénom',thAge:'Âge',thSchool:'École',thClass:'Classe',thScore:'Score',thLevel:'Niveau',thDate:'Date',
+  sTotal:'Total',sHigh:'Priorité',sMid:'Suivi',sLow:'OK',empty:'Aucun résultat pour le moment.',
+  lvl:{low:'OK',mid:'Suivi',high:'Priorité'},csv:'⬇️ Excel (CSV)',clear:'🗑️ Effacer',confirm:'Effacer tous les résultats ?',
+  footer:"Sup’Sokker Kids — sensibilisation au diabète de l'enfant dans les écoles primaires 🇹🇳 · version démo"}
+};
+
+// ---- general-audience wording (overrides) ----
+const OVR={
+ tn:{heroEyebrow:'الكشف المبكر في المدارس',heroTitle:'السكّر عند الصغار: نكتشفوه بكري.',heroSub:'استبيان قصير، فيديو توعوي، وخريطة لأقرب مراكز السكّر — للأولياء، المعلّمين والأطبّاء.',ctaTv:'▶ شوف الفيديو',ctaQuiz:'ابدأ الاستبيان',
+  f1n:'≈ 1 340',f1:'طفل في تونس عندهم سكّر النوع الأول',f2n:'≈ 250',f2:'حالة جديدة كل عام عند الصغار',f3n:'دقيقتين',f3:'باش تعمّر الاستبيان (11 سؤال)',fSrc:'المصدر: أطبّاء أطفال تونسيين، 2024 ↗',
+  tvSticker:'فيديو توعوي',tvTitle:'شنوّة يصير في البدن؟',learnSticker:'نفهمو',learnTitle:'السكّر في 4 نقاط',tap:'اضغط للتفاصيل',quizSticker:'11 سؤال · دقيقتين',quizTitle:'استبيان الكشف',startBtn:'ابدأ',
+  mapSticker:'التوجيه',tipsTitle:'عادات صحية',teacherSticker:'خاص بالمهنيين',
+  flips:[['26a1','السكّر = طاقة','الماكلة تتحوّل لغلوكوز، هو الوقود متاع البدن.'],['1f511','الأنسولين مفتاح','الأنسولين يخلّي السكّر يدخل للخلايا.'],['1fa78','من غير أنسولين…','السكّر يقعد في الدم: عطش، برشا بول، فشلة، وضعف في الميزان.'],['1fa7a','تشخيص ساهل','نقطة دم تكفي. ومع المتابعة الصغير يعيش حياة عادية.']],
+  low_t:'الخطر ضعيف',low:'ما فماش علامات مقلقة. كمّل على العادات الباهية: الماء، الحركة، والماكلة المتوازنة.',
+  mid_t:'يستحق متابعة',mid:'فما شوية علامات لازم نتبّعوهم. علّمو الولي والفرملية متاع المدرسة؛ ينجمو يقيسو السكّر.',
+  high_t:'أولوية: لازم طبيب',high:'فما برشا علامات. لازم نقيسو السكّر في الدم (نقطة دم من الصبع) في أقرب وقت عند طبيب المدرسة.',
+  footer:'Sup’Sokker — مبادرة للكشف المبكر عن سكّر الصغار في المدارس الابتدائية 🇹🇳 · نسخة تجريبية'},
+ ar:{heroEyebrow:'الكشف المبكر في المدارس',heroTitle:'سكري الأطفال: لنكتشفه مبكراً.',heroSub:'استبيان قصير، فيديو توعوي، وخريطة لأقرب مراكز السكري — للأولياء والمعلّمين والأطباء.',ctaTv:'▶ شاهد الفيديو',ctaQuiz:'ابدأ الاستبيان',
+  f1n:'≈ 1 340',f1:'طفل في تونس مصاب بالسكري من النوع الأول',f2n:'≈ 250',f2:'حالة جديدة كل سنة لدى الأطفال',f3n:'دقيقتان',f3:'لملء الاستبيان (11 سؤالاً)',fSrc:'المصدر: أطباء أطفال تونسيون، 2024 ↗',
+  tvSticker:'فيديو توعوي',tvTitle:'ماذا يحدث في الجسم؟',learnSticker:'لنفهم',learnTitle:'السكري في 4 نقاط',tap:'اضغط للتفاصيل',quizSticker:'11 سؤالاً · دقيقتان',quizTitle:'استبيان الكشف',startBtn:'ابدأ',
+  mapSticker:'التوجيه',tipsTitle:'عادات صحية',teacherSticker:'خاص بالمهنيين',
+  flips:[['26a1','السكر = طاقة','يتحوّل الطعام إلى غلوكوز، وهو وقود الجسم.'],['1f511','الأنسولين مفتاح','يسمح الأنسولين للغلوكوز بالدخول إلى الخلايا.'],['1fa78','بدون أنسولين…','يبقى السكر في الدم: عطش، تبوّل متكرر، تعب، ونقص في الوزن.'],['1fa7a','تشخيص بسيط','قطرة دم تكفي. ومع المتابعة يعيش الطفل حياة طبيعية.']],
+  low_t:'خطر ضعيف',low:'لا توجد علامات مقلقة. واصل العادات الجيدة: الماء، الحركة، والأكل المتوازن.',
+  mid_t:'للمتابعة',mid:'بعض العلامات تستحق المتابعة. أعلموا الولي وممرّض(ة) المدرسة؛ قد يُقترح قياس نسبة السكر.',
+  high_t:'أولوية: استشارة طبية',high:'عدة علامات موحية. يُنصح بقياس السكر في الدم (وخزة في طرف الإصبع) في أقرب وقت لدى طبيب المدرسة.',
+  footer:'Sup’Sokker — مبادرة للكشف المبكر عن سكري الأطفال في المدارس الابتدائية 🇹🇳 · نسخة تجريبية'},
+ fr:{heroEyebrow:'Dépistage précoce à l’école',heroTitle:"Diabète de l'enfant : le repérer tôt.",heroSub:'Un questionnaire court, une vidéo de sensibilisation et une carte des centres spécialisés — pour les parents, les enseignants et les médecins.',ctaTv:'▶ Voir la vidéo',ctaQuiz:'Commencer le questionnaire',
+  f1n:'≈ 1 340',f1:'enfants vivent avec un diabète de type 1 en Tunisie',f2n:'≈ 250',f2:'nouveaux cas chaque année chez l’enfant',f3n:'2 min',f3:'pour remplir le questionnaire (11 questions)',fSrc:'Source : pédiatres tunisiens, 2024 ↗',
+  tvSticker:'Vidéo de sensibilisation',tvTitle:'Que se passe-t-il dans le corps ?',learnSticker:'Comprendre',learnTitle:'Le diabète en 4 points',tap:'Toucher pour en savoir plus',quizSticker:'11 questions · 2 minutes',quizTitle:'Questionnaire de dépistage',startBtn:'Commencer',
+  mapSticker:'Orientation',tipsTitle:'Bonnes habitudes',teacherSticker:'Espace professionnels',
+  flips:[['26a1','Sucre = énergie','Les aliments sont transformés en glucose, le carburant du corps.'],['1f511',"L'insuline, une clé","L'insuline permet au glucose d'entrer dans les cellules."],['1fa78','Sans insuline…','Le glucose reste dans le sang : soif, urines fréquentes, fatigue, amaigrissement.'],['1fa7a','Un diagnostic simple',"Une goutte de sang suffit. Bien suivi, l'enfant mène une vie normale."]],
+  low_t:'Risque faible',low:"Aucun signe d'alerte important. Continuer les bonnes habitudes : eau, activité physique, alimentation équilibrée.",
+  mid_t:'À surveiller',mid:"Quelques signes à surveiller. Informer les parents et l'infirmier(ère) scolaire ; un contrôle de glycémie peut être proposé.",
+  high_t:'Priorité : consulter',high:'Plusieurs signes évocateurs. Une glycémie capillaire (goutte de sang au bout du doigt) est recommandée rapidement auprès du médecin scolaire.',
+  footer:"Sup’Sokker — dépistage précoce du diabète de l'enfant dans les écoles primaires 🇹🇳 · version démo"}
+};
+for(const l in OVR)Object.assign(TXT[l],OVR[l]);
+
+/* ==================== SVG CHARACTERS ==================== */
+const K='#1a1033';
+const faceSVG=(y=62)=>`<g class="eyes"><circle cx="44" cy="${y}" r="12" fill="#fff" stroke="${K}" stroke-width="4"/><circle class="pupil" cx="44" cy="${y+1}" r="5.5" fill="${K}"/><circle cx="76" cy="${y}" r="12" fill="#fff" stroke="${K}" stroke-width="4"/><circle class="pupil" cx="76" cy="${y+1}" r="5.5" fill="${K}"/></g>
+<ellipse cx="30" cy="${y+20}" rx="7" ry="4" fill="#ff3d8b" opacity=".5"/><ellipse cx="90" cy="${y+20}" rx="7" ry="4" fill="#ff3d8b" opacity=".5"/>
+<path class="mouth" d="M48 ${y+18} Q60 ${y+32} 72 ${y+18}" fill="#ff6f91" stroke="${K}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+const legs=y=>`<path d="M46 ${y} v14 h-9 M74 ${y} v14 h9" stroke="${K}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+const CHARS={
+  cube:`<svg viewBox="0 0 120 140">${legs(116)}<rect x="16" y="26" width="88" height="92" rx="22" fill="#fff" stroke="${K}" stroke-width="5"/><circle cx="30" cy="40" r="3" fill="#cfe3f5"/><circle cx="92" cy="106" r="3" fill="#cfe3f5"/><path d="M34 26 L42 8 L52 26Z" fill="#ff3d8b" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>${faceSVG()}</svg>`,
+  drop:`<svg viewBox="0 0 120 140">${legs(122)}<path d="M60 6 C60 6 18 58 18 86 a42 42 0 0 0 84 0 C102 58 60 6 60 6Z" fill="#19c3ff" stroke="${K}" stroke-width="5"/><ellipse cx="38" cy="70" rx="6" ry="12" fill="#fff" opacity=".6"/>${faceSVG(78)}</svg>`,
+  key:`<svg viewBox="0 0 120 140"><rect x="50" y="92" width="20" height="44" rx="5" fill="#ffc400" stroke="${K}" stroke-width="5"/><rect x="66" y="112" width="18" height="10" rx="3" fill="#ffc400" stroke="${K}" stroke-width="4"/><rect x="66" y="124" width="12" height="10" rx="3" fill="#ffc400" stroke="${K}" stroke-width="4"/><circle cx="60" cy="62" r="42" fill="#ffc400" stroke="${K}" stroke-width="5"/><circle cx="60" cy="62" r="32" fill="#ffe066"/>${faceSVG(58)}<path d="M96 14 l4 8 8 2-8 3-3 8-3-8-8-3 8-2z" fill="#fff" stroke="${K}" stroke-width="2"/></svg>`,
+  apple:`<svg viewBox="0 0 120 140">${legs(118)}<path d="M60 34 C30 16 10 48 16 78 C22 112 46 126 60 116 C74 126 98 112 104 78 C110 48 90 16 60 34Z" fill="#ff3b3b" stroke="${K}" stroke-width="5"/><path d="M60 34 q2-16 10-24" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="80" cy="16" rx="14" ry="7" transform="rotate(-25 80 16)" fill="#8fe31f" stroke="${K}" stroke-width="4"/>${faceSVG(66)}</svg>`
+};
+function drawChars(root=document){root.querySelectorAll('.char[data-c]').forEach(el=>{if(!el.dataset.done){el.innerHTML=CHARS[el.dataset.c];el.dataset.done=1;}});}
+drawChars();
+let pm=null;
+addEventListener('pointermove',e=>{if(pm)return;pm=requestAnimationFrame(()=>{pm=null;
+  document.querySelectorAll('.pupil').forEach(p=>{const r=p.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),a=Math.atan2(dy,dx),d=Math.min(4,Math.hypot(dx,dy)/40);
+    p.setAttribute('transform',`translate(${(Math.cos(a)*d).toFixed(1)} ${(Math.sin(a)*d).toFixed(1)})`);});});});
+
+/* ==================== I18N ==================== */
+const $=id=>document.getElementById(id);
+let LANG=localStorage.getItem('lang')||'tn';
+const tx=()=>TXT[LANG];
+function setLang(l){
+  LANG=l;localStorage.setItem('lang',l);const t=tx();
+  document.documentElement.lang=l==='fr'?'fr':'ar';document.documentElement.dir=l==='fr'?'ltr':'rtl';
+  document.querySelectorAll('[data-i]').forEach(el=>{if(t[el.dataset.i]!=null)el.innerHTML=t[el.dataset.i];});
+  document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t[el.dataset.ph]);
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  $('flips').innerHTML=t.flips.map(([c,h,b],i)=>`<div class="flip"><div class="in"><div class="face"><span class="ic">${T(c)}</span><h3>${h}</h3><span class="tap">${t.tap}</span></div><div class="face back">${b}</div></div></div>`).join('');
+  drawChars($('flips'));$('flips').querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+  $('tipsGrid').innerHTML=t.tips.map(([i,s],k)=>`<div class="tip"><div style="animation-delay:${k*.2}s">${T(i)}</div>${s}</div>`).join('');
+  renderChips();renderInst();renderTable();updateVoiceState();
+  if(!qRun.classList.contains('hide'))showQ();
+  if(!qDone.classList.contains('hide'))showResult(lastResult);
+  if(lastPlaces)renderPlaces(lastPlaces);
+  if(window.__tvLang)window.__tvLang();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+/* ==================== QUIZ ==================== */
+const qStart=$('qStart'),qRun=$('qRun'),qDone=$('qDone');
+let idx=0,answers=[],person={},lastResult=null;
+const MAX=QUESTIONS.reduce((s,q)=>s+q.w*2,0);
+function say(s){const b=$('bubble');if(!b)return;b.textContent=s;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
+$('startBtn').onclick=()=>{
+  person={name:$('fName').value.trim()||'—',age:$('fAge').value||'—',school:$('fSchool').value.trim()||'—',cls:$('fClass').value.trim()||'—',who:$('fWho').value};
+  idx=0;answers=[];qStart.classList.add('hide');qRun.classList.remove('hide');showQ();say(tx().cheer[3]);
+};
+function showQ(){
+  const q=QUESTIONS[idx];
+  $('qImg').innerHTML=T(q.icon);$('qImg').style.animation='none';void $('qImg').offsetWidth;$('qImg').style.animation='';
+  $('qText').textContent=q[LANG];
+  $('qCount').textContent=`${tx().q} ${idx+1} / ${QUESTIONS.length}`;
+  $('bar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('stars').textContent='⭐'.repeat(idx);
+  $('backBtn').style.visibility=idx?'visible':'hidden';
+}
+document.querySelectorAll('.ans').forEach(b=>b.onclick=()=>{
+  answers[idx]=+b.dataset.a;idx++;
+  const c=tx().cheer;say(c[Math.floor(Math.random()*c.length)]);
+  const m=$('qMascot')?.querySelector('.mouth');if(m){m.setAttribute('d','M48 80 Q60 102 72 80 Z');setTimeout(()=>m.setAttribute('d','M48 80 Q60 94 72 80'),600);}
+  idx<QUESTIONS.length?showQ():finish();
+});
+$('backBtn').onclick=()=>{if(idx>0){idx--;showQ();}};
+function finish(){
+  const a=Object.fromEntries(QUESTIONS.map((q,i)=>[q.k,answers[i]]));
+  const pct=Math.round(QUESTIONS.reduce((s,q,i)=>s+q.w*answers[i],0)/MAX*100);
+  const triad=a.thirst===2&&a.pee===2, wl=a.weight===2&&(a.thirst>=1||a.pee>=1);
+  const level=(triad||wl||pct>=45)?'high':pct>=20?'mid':'low';
+  lastResult={level,pct};
+  const rec=JSON.parse(localStorage.getItem('results')||'[]');
+  rec.push({...person,score:pct,level,answers:a,date:new Date().toISOString().slice(0,16).replace('T',' ')});
+  localStorage.setItem('results',JSON.stringify(rec));
+  qRun.classList.add('hide');qDone.classList.remove('hide');
+  showResult(lastResult);renderTable();
+}
+function showResult({level}){
+  const t=tx();$('resBox').className='result '+level;
+  $('resImg').innerHTML=T({low:'1f3c6',mid:'1f50d',high:'1f9d1-200d-2695-fe0f'}[level]);
+  $('resTitle').textContent=t[level+'_t'];$('resText').textContent=t[level];say(level==='low'?'🎉🎉🎉':'💪');
+}
+$('againBtn').onclick=()=>{qDone.classList.add('hide');qStart.classList.remove('hide');['fName','fAge','fClass'].forEach(i=>$(i).value='');say(tx().hi);};
+function confetti(){
+  const icons=['1f389','2b50','1f388','1f34e','1f49c'];
+  for(let i=0;i<40;i++){const s=document.createElement('div');s.innerHTML=T(icons[i%5]);
+    s.style.cssText=`position:fixed;top:-40px;left:${Math.random()*100}vw;font-size:${20+Math.random()*26}px;z-index:2000;pointer-events:none;transition:transform ${2+Math.random()*2}s linear,opacity 1s 2.5s`;
+    document.body.appendChild(s);requestAnimationFrame(()=>{s.style.transform=`translateY(110vh) rotate(${Math.random()*720}deg)`;s.style.opacity=0});setTimeout(()=>s.remove(),4500);}
+}
+
+/* ==================== MAP ==================== */
+const LF=window.L;
+const map=LF.map('map',{scrollWheelZoom:false}).setView([34.2,9.6],6);
+LF.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(map);
+const pin=(code,size=30)=>LF.divIcon({html:`<div class="pin" style="font-size:${size}px">${T(code)}</div>`,className:'',iconSize:[size,size],iconAnchor:[size/2,size]});
+const ICON={diab:'1f499',hosp:'1f3e5',near:'1fa7a'};
+let filter='all',me=null,nearby=[],lastPlaces=null;
+const layer=LF.layerGroup().addTo(map),instMarkers={};
+function allPlaces(){return [...INSTITUTES.filter(i=>i.ll).map(i=>({n:i.n,la:i.ll[0],lo:i.ll[1],t:'diab'})),...HOSPITALS.map(([n,la,lo])=>({n,la,lo,t:'hosp'})),...nearby];}
+function drawMarkers(){
+  layer.clearLayers();
+  allPlaces().filter(p=>filter==='all'||p.t===filter).forEach(p=>{
+    const m=LF.marker([p.la,p.lo],{icon:pin(ICON[p.t],p.t==='diab'?34:26)}).bindPopup(`<b>${p.n}</b>`).addTo(layer);
+    if(p.t==='diab')instMarkers[p.n]=m;});
+  if(me)LF.marker(me,{icon:pin('1f9d2',42)}).bindPopup(tx().you).addTo(layer);
+}
+function renderChips(){
+  $('chips').innerHTML=Object.entries(tx().chips).map(([k,v])=>`<button class="chip ${k===filter?'on':''}" data-f="${k}">${v}</button>`).join('');
+  $('chips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filter=c.dataset.f;renderChips();drawMarkers();if(me)rankPlaces();});
+}
+function renderInst(){
+  const t=tx();
+  $('inst').innerHTML=INSTITUTES.map((i,k)=>`<div class="card"><span class="tag ${i.t}">${i.t==='diab'?t.tagDiab:t.tagAsso} · ${i.c}</span><b>${i.n}</b><span>${i.d[LANG]||i.d.ar}</span>${i.ll?`<button class="btn sm cyan" data-k="${k}">${t.onMap}</button>`:''}</div>`).join('');
+  $('inst').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=INSTITUTES[+b.dataset.k];
+    filter='all';renderChips();drawMarkers();$('map').scrollIntoView({behavior:'smooth',block:'center'});
+    map.flyTo(i.ll,15);setTimeout(()=>instMarkers[i.n]?.openPopup(),1300);});
+}
+function dist(a,b,c,d){const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
+function rankPlaces(){
+  lastPlaces=allPlaces().filter(p=>filter==='all'||p.t===filter).map(p=>({...p,d:dist(me[0],me[1],p.la,p.lo)})).sort((a,b)=>a.d-b.d).slice(0,6);
+  renderPlaces(lastPlaces);
+}
+$('locBtn').onclick=()=>{
+  $('mapStatus').textContent=tx().locating;
+  if(!navigator.geolocation)return fail();
+  navigator.geolocation.getCurrentPosition(async p=>{
+    me=[p.coords.latitude,p.coords.longitude];map.setView(me,13);drawMarkers();
+    $('mapStatus').textContent=tx().searching;
+    try{
+      const q=`[out:json][timeout:20];(nwr["amenity"~"^(hospital|clinic|doctors)$"](around:15000,${me[0]},${me[1]});nwr["healthcare"~"^(hospital|clinic|doctor|centre)$"](around:15000,${me[0]},${me[1]}););out center 60;`;
+      const j=await (await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q)})).json();
+      nearby=j.elements.map(e=>{const tg=e.tags||{},kind=tg.amenity||tg.healthcare,la=e.lat??e.center?.lat,lo=e.lon??e.center?.lon;
+        if(la==null)return null;const diab=/diab|endocrin|سكر/i.test(JSON.stringify(tg));
+        return {n:tg['name:'+(LANG==='fr'?'fr':'ar')]||tg.name||tg['name:fr']||(kind==='hospital'?'Hôpital':kind==='clinic'?'Clinique':'Médecin'),la,lo,t:diab?'diab':kind==='hospital'?'hosp':'near'};}).filter(Boolean);
+    }catch(e){}
+    drawMarkers();rankPlaces();
+    map.fitBounds(LF.latLngBounds([me,...lastPlaces.slice(0,3).map(p=>[p.la,p.lo])]).pad(.3));
+  },fail,{enableHighAccuracy:true,timeout:12000});
+};
+function fail(){$('mapStatus').textContent=tx().locErr;}
+function renderPlaces(ps){
+  const t=tx();$('mapStatus').textContent=t.found;
+  $('places').innerHTML=ps.map(p=>`<li><span style="font-size:2rem">${T(ICON[p.t])}</span><span><b>${p.n}</b>${p.d.toFixed(1)} ${t.km}</span>
+   <a class="btn sm cyan go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${me[0]},${me[1]}&destination=${p.la},${p.lo}">${t.go}</a></li>`).join('');
+}
+drawMarkers();
+
+/* ==================== TEACHER ==================== */
+function renderTable(){
+  const t=tx(),rec=JSON.parse(localStorage.getItem('results')||'[]'),order={high:0,mid:1,low:2};
+  rec.sort((a,b)=>order[a.level]-order[b.level]||b.score-a.score);
+  const c=l=>rec.filter(r=>r.level===l).length;
+  $('stats').innerHTML=`<div>${t.sTotal}: ${rec.length}</div><div style="color:var(--red)">${t.sHigh}: ${c('high')}</div><div style="color:#c2410c">${t.sMid}: ${c('mid')}</div><div style="color:#13805a">${t.sLow}: ${c('low')}</div>`;
+  const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  $('tbl').innerHTML=rec.length?`<tr><th>${t.thName}</th><th>${t.thAge}</th><th>${t.thSchool}</th><th>${t.thClass}</th><th>${t.thScore}</th><th>${t.thLevel}</th><th>${t.thDate}</th></tr>`+
+    rec.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.age)}</td><td>${esc(r.school)}</td><td>${esc(r.cls)}</td><td>${r.score}%</td><td><span class="pill ${r.level}">${t.lvl[r.level]}</span></td><td>${r.date}</td></tr>`).join('')
+    :`<tr><td style="text-align:center">${t.empty}</td></tr>`;
+}
+$('csvBtn').onclick=()=>{
+  const rec=JSON.parse(localStorage.getItem('results')||'[]');
+  const head=['name','age','school','class','score%','level','date',...QUESTIONS.map(q=>q.k)];
+  const rows=rec.map(r=>[r.name,r.age,r.school,r.cls,r.score,r.level,r.date,...QUESTIONS.map(q=>r.answers[q.k])]);
+  const csv='﻿'+[head,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='sokkar-kids-results.csv';a.click();
+};
+$('clearBtn').onclick=()=>{if(confirm(tx().confirm)){localStorage.removeItem('results');renderTable();}};
+
+/* ==================== THREE.JS CARTOON ==================== */
+const vo=$('vo');let hasAudio=false;
+vo.addEventListener('loadedmetadata',()=>{hasAudio=true;updateVoiceState();});
+vo.addEventListener('error',()=>{hasAudio=false;updateVoiceState();});
+$('voiceFile').onchange=e=>{const f=e.target.files[0];if(f){vo.src=URL.createObjectURL(f);vo.load();}};
+function updateVoiceState(){$('voiceState').textContent=hasAudio?tx().voiceOk:tx().voiceNo;}
+
+const screen=$('screen');
+let renderer=null;
+try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){screen.insertAdjacentHTML('afterbegin','<p style="color:#fff;padding:20px">WebGL not available</p>');}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+screen.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#9fb8d6');
+const camera=new THREE.PerspectiveCamera(45,16/9,.1,200);
+function resize(){const w=screen.clientWidth,h=screen.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(screen);resize();
+scene.add(new THREE.HemisphereLight(0xffffff,0x9a7acc,1.7));
+const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(4,8,6);scene.add(sun);
+
+// helpers
+const grad=new THREE.DataTexture(new Uint8Array([90,170,255]),3,1,THREE.RedFormat);grad.minFilter=grad.magFilter=THREE.NearestFilter;grad.needsUpdate=true;
+const INK=0x1a1033;
+const M=(c,x={})=>new THREE.MeshToonMaterial({color:c,gradientMap:grad,...x});
+const OL=new THREE.MeshBasicMaterial({color:INK,side:THREE.BackSide});
+function mesh(geo,c,outline=true){const m=new THREE.Mesh(geo,c&&c.isMaterial?c:M(c));if(outline){const o=new THREE.Mesh(geo,OL);o.scale.setScalar(1.07);m.add(o);}return m;}
+const clamp01=x=>Math.min(1,Math.max(0,x)),prog=(t,a,b)=>clamp01((t-a)/(b-a)),lerp=(a,b,x)=>a+(b-a)*x;
+const easeOut=x=>1-(1-x)**3,easeIO=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2;
+const backOut=x=>{const c1=1.70158,c3=c1+1;return 1+c3*(x-1)**3+c1*(x-1)**2;};
+const bounce=x=>{const n=7.5625,d=2.75;if(x<1/d)return n*x*x;if(x<2/d)return n*(x-=1.5/d)*x+.75;if(x<2.5/d)return n*(x-=2.25/d)*x+.9375;return n*(x-=2.625/d)*x+.984375;};
+const V=(a,b,p)=>a.map((v,i)=>lerp(v,b[i],p));
+const setCam=(p,l)=>{camera.position.set(...p);camera.lookAt(...l);};
+const sc=(o,s)=>o.scale.setScalar(Math.max(.0001,s));
+const texL=new THREE.TextureLoader();texL.setCrossOrigin('anonymous');const tcache={};
+function emo(code,size=1){let t=tcache[code];if(!t){t=tcache[code]=texL.load(`https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/72x72/${code}.png`);t.colorSpace=THREE.SRGBColorSpace;}
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));s.userData.size=size;sc(s,0);s.visible=false;return s;}
+function popS(s,lt,at,T=0,hide=1e9){const p=prog(lt,at,at+.45),h=1-prog(lt,hide,hide+.3);s.visible=p>0&&h>0;sc(s,backOut(p)*h*s.userData.size*(1+Math.sin(T*4+at)*.06));}
+const dummy=new THREE.Object3D();
+function setI(im,i,x,y,z,s,r=0){dummy.position.set(x,y,z);dummy.rotation.set(r,r*1.3,0);dummy.scale.setScalar(Math.max(.0001,s));dummy.updateMatrix();im.setMatrixAt(i,dummy.matrix);}
+function makeSugar(n){const im=new THREE.InstancedMesh(new RoundedBoxGeometry(.28,.28,.28,2,.06),M(0xffffff,{emissive:0x553344}),n);im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.frustumCulled=false;return im;}
+
+// characters
+function face(p,y,z,r=.14,gap=.24){
+  const g=new THREE.Group();g.position.set(0,y,z);
+  for(const s of[-1,1]){const w=mesh(new THREE.SphereGeometry(r,16,12),0xffffff,false);w.position.x=s*gap;
+    const pu=new THREE.Mesh(new THREE.SphereGeometry(r*.55,12,8),new THREE.MeshBasicMaterial({color:INK}));pu.position.z=r*.62;w.add(pu);g.add(w);}
+  const mo=new THREE.Mesh(new THREE.TorusGeometry(r*1.3,r*.3,8,20,Math.PI),new THREE.MeshBasicMaterial({color:INK}));mo.rotation.z=Math.PI;mo.position.y=-r*2;g.add(mo);
+  for(const s of[-1,1]){const ch=new THREE.Mesh(new THREE.SphereGeometry(r*.7,12,8),new THREE.MeshBasicMaterial({color:0xff8fb5}));ch.scale.set(1,.6,.4);ch.position.set(s*gap*1.75,-r*1.5,-r*.2);g.add(ch);}
+  p.add(g);return g;
+}
+function makeCube(){const g=new THREE.Group(),b=mesh(new RoundedBoxGeometry(1.6,1.6,1.6,4,.32),0xffffff);b.position.y=.8;g.add(b);face(b,.15,.81,.17,.3);
+  const bow=mesh(new THREE.ConeGeometry(.2,.4,12),0xff3d8b);bow.position.set(-.45,.95,.2);b.add(bow);return {g,b};}
+function makePerson({skin=0xf2c49b,shirt=0xff6b00,pants=0x2f5bff,hair=0x3b2314,coat=false}={}){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  const top=coat?0xffffff:shirt;
+  const torso=mesh(new THREE.CapsuleGeometry(.42,.55,6,14),top);torso.position.y=1.25;body.add(torso);
+  if(coat){for(const [w,h] of[[.3,.09],[.09,.3]]){const c=mesh(new THREE.BoxGeometry(w,h,.05),0xff3d5a,false);c.position.set(.2,1.45,.42);body.add(c);}
+    const st=mesh(new THREE.TorusGeometry(.25,.04,6,16,Math.PI),0x333344,false);st.rotation.z=Math.PI;st.position.set(-.1,1.6,.38);body.add(st);}
+  const head=new THREE.Group();head.position.y=2.22;body.add(head);
+  head.add(mesh(new THREE.SphereGeometry(.6,24,18),skin));
+  const hr=mesh(new THREE.SphereGeometry(.64,24,12,0,Math.PI*2,0,Math.PI*.42),M(hair,{side:THREE.DoubleSide}),false);hr.rotation.x=-.35;head.add(hr);
+  const eyes=face(head,.02,.55,.13,.22);
+  const limb=(x,y,c,len)=>{const piv=new THREE.Group();piv.position.set(x,y,0);const m=mesh(new THREE.CapsuleGeometry(.13,len,4,10),c);m.position.y=-len/2-.06;piv.add(m);body.add(piv);return piv;};
+  const armL=limb(-.55,1.6,top,.5),armR=limb(.55,1.6,top,.5),legL=limb(-.2,.75,pants,.5),legR=limb(.2,.75,pants,.5);
+  return {g,body,head,eyes,armL,armR,legL,legR};
+}
+function pose(p,lt){p.body.position.set(0,Math.abs(Math.sin(lt*3))*.04,0);p.body.rotation.set(0,0,0);p.head.rotation.set(0,0,Math.sin(lt*1.7)*.06);
+  p.armL.rotation.set(0,0,-.2+Math.sin(lt*2)*.05);p.armR.rotation.set(0,0,.2-Math.sin(lt*2)*.05);p.legL.rotation.set(0,0,0);p.legR.rotation.set(0,0,0);p.eyes.scale.set(1,1,1);}
+function walk(p,lt){const s=Math.sin(lt*9)*.6;p.legL.rotation.x=s;p.legR.rotation.x=-s;p.armL.rotation.x=-s*.8;p.armR.rotation.x=s*.8;p.body.position.y=Math.abs(Math.cos(lt*9))*.1;}
+function makeKey(){const g=new THREE.Group(),gold=M(0xffc400,{emissive:0x442200});
+  g.add(mesh(new THREE.TorusGeometry(.55,.18,12,28),gold));
+  const disc=mesh(new THREE.CylinderGeometry(.42,.42,.12,24),M(0xffe066),false);disc.rotation.x=Math.PI/2;g.add(disc);
+  face(g,.05,.07,.1,.16);
+  const sh=mesh(new THREE.BoxGeometry(.22,1.5,.22),gold);sh.position.y=-1.4;g.add(sh);
+  for(const y of[-1.95,-1.6]){const t=mesh(new THREE.BoxGeometry(.34,.16,.2),gold);t.position.set(.26,y,0);g.add(t);}
+  return {g};}
+function makeCell(){const g=new THREE.Group(),mat=M(0x8fbf7a,{emissive:0x000000});
+  g.add(mesh(new THREE.SphereGeometry(2,40,30),mat));
+  for(let i=0;i<7;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.18+(i%3)*.06,10,8),M(0xc6ff7a));s.position.setFromSphericalCoords(1.97,.4+i*.3,i*1.9);s.scale.z=.3;s.lookAt(0,0,0);g.add(s);}
+  face(g,.7,1.85,.26,.5);
+  const hole=new THREE.Mesh(new THREE.BoxGeometry(.95,1.3,.3),new THREE.MeshBasicMaterial({color:0x2a1450}));hole.position.set(0,-.6,1.82);g.add(hole);
+  const pivot=new THREE.Group();pivot.position.set(-.48,-.6,1.97);g.add(pivot);
+  const door=mesh(new THREE.BoxGeometry(.95,1.3,.14),0x7a2cff);door.position.x=.48;pivot.add(door);
+  const knob=mesh(new THREE.SphereGeometry(.08,8,6),0xffd60a,false);knob.position.set(.8,0,.1);pivot.add(knob);
+  return {g,pivot,hole,mat};}
+function makeApple(){const g=new THREE.Group(),a=mesh(new THREE.SphereGeometry(.6,24,18),0xff3b3b);a.scale.y=.9;a.position.y=.55;g.add(a);
+  const st=mesh(new THREE.CylinderGeometry(.04,.05,.3),0x5a3a1a,false);st.position.y=1.15;g.add(st);
+  const lf=mesh(new THREE.SphereGeometry(.16,10,8),0x8fbf7a,false);lf.scale.set(1.6,.4,.8);lf.position.set(.2,1.2,0);g.add(lf);face(a,.05,.55,.09,.16);return g;}
+function makeBread(){const g=new THREE.Group(),b=mesh(new THREE.CapsuleGeometry(.35,.9,6,14),0xe0a85a);b.rotation.z=Math.PI/2;b.position.y=.38;g.add(b);
+  for(const x of[-.3,0,.3]){const c=mesh(new THREE.BoxGeometry(.05,.05,.4),0xb07a35,false);c.position.set(x,.72,0);c.rotation.y=.5;g.add(c);}return g;}
+const capeMesh=()=>{const c=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.5),M(0xe8434f,{side:THREE.DoubleSide}));c.geometry.translate(0,-.75,0);c.position.set(0,1.95,-.42);return c;};
+
+// world
+const ground=mesh(new THREE.CylinderGeometry(16,16,.5,48),0x8fbf7a,false);ground.position.y=-.25;scene.add(ground);
+const blobs=[],BC=[0xd98e73,0x7fa7c9,0xe3c27a,0x8e7fb8,0xc98f6b,0xf2f2f2];
+for(let i=0;i<18;i++){const b=mesh(new THREE.IcosahedronGeometry(.4+Math.random()*.9,0),M(BC[i%6]));
+  b.position.set(-16+Math.random()*32,2+Math.random()*7,-9-Math.random()*9);b.userData.s=Math.random()*2;scene.add(b);blobs.push(b);}
+
+// scenes
+const SC=[];
+function addScene(start,end,sky,build){const g=new THREE.Group();g.visible=false;scene.add(g);const s={start,end,sky:new THREE.Color(sky),g};Object.assign(s,build(g));SC.push(s);}
+function cellRig(g,pos,ry){const c=makeCell();c.g.position.set(...pos);c.g.rotation.y=ry;g.add(c.g);c.g.updateMatrixWorld(true);
+  const door=new THREE.Vector3();c.hole.getWorldPosition(door);return {c,door,out:new THREE.Vector3(Math.sin(ry),0,Math.cos(ry))};}
+
+// 1 — Hello
+addScene(0,9,'#9fb8d6',g=>{
+  const h=makeCube();g.add(h.g);const N=14,sug=makeSugar(N);g.add(sug);
+  const sp=[emo('2728',.9),emo('2728',.7),emo('1f44b',.9)];sp[0].position.set(-2.4,3.3,0);sp[1].position.set(2.5,2.7,.5);sp[2].position.set(1.4,3.2,.6);g.add(...sp);
+  return {update(lt,T){
+    const p=backOut(prog(lt,.2,.8)),j=Math.abs(Math.sin(lt*3.2)),sq=j<.18?(.18-j)/.18:0;
+    h.g.scale.set(Math.max(.001,(1+sq*.25)*p),Math.max(.001,(1-sq*.25)*p),Math.max(.001,(1+sq*.25)*p));
+    h.g.position.y=j*1.3;h.g.rotation.y=Math.sin(lt*1.3)*.5;h.g.rotation.z=Math.sin(lt*6)*.05;
+    for(let i=0;i<N;i++){const a=lt*1.4+i/N*Math.PI*2;setI(sug,i,Math.cos(a)*2.7,1.6+Math.sin(a*2+i)*.5,Math.sin(a)*2.7,prog(lt,1+i*.08,1.4+i*.08),a);}
+    sug.instanceMatrix.needsUpdate=true;
+    popS(sp[0],lt,1.5,T);popS(sp[1],lt,2,T);popS(sp[2],lt,.9,T,4);
+    const c=easeOut(prog(lt,0,3));setCam([0,lerp(4,2.6,c),lerp(15,7.5,c)],[0,1.3,0]);
+  }};
+});
+// 2 — Food becomes sugar, travels in the blood
+addScene(9,21,'#a8cfcc',g=>{
+  const apple=makeApple(),bread=makeBread();g.add(apple,bread);
+  const tube=new THREE.Mesh(new THREE.CylinderGeometry(1,1,30,32,1,true),M(0xff3d5a,{transparent:true,opacity:.45,side:THREE.DoubleSide}));tube.rotation.z=Math.PI/2;tube.position.set(4,3.2,0);g.add(tube);
+  const N=44,sug=makeSugar(N);g.add(sug);
+  const rbc=[];for(let i=0;i<8;i++){const r=mesh(new THREE.TorusGeometry(.26,.13,8,16),0xd7263d,false);rbc.push(r);g.add(r);}
+  const boom=[emo('1f4a5',1.7),emo('1f4a5',1.5)];boom[0].position.set(-3.2,.9,.4);boom[1].position.set(-1.6,.7,.8);g.add(...boom);
+  const h=makeCube();g.add(h.g);const bolt=emo('26a1',1.3);g.add(bolt);
+  const flow=(i,t)=>[-7+((t*2.4+i*20/N)%20),3.2+Math.sin(i*2.3)*.5,Math.cos(i*1.37)*.5];
+  return {update(lt,T){
+    [[apple,0,-3.2,0],[bread,.35,-1.6,.4]].forEach(([o,a,x,z])=>{const f=prog(lt,a,a+1.2),k=1-prog(lt,3,3.3);
+      o.position.set(x,lerp(6,0,bounce(f)),z);o.visible=f>0&&k>0;sc(o,k*(1+Math.sin(lt*14)*.06*prog(lt,2,3)));o.rotation.y=lt*.8;});
+    boom.forEach(b=>{const p=prog(lt,3,3.25),q=1-prog(lt,3.5,3.9);b.visible=p>0&&q>0;sc(b,backOut(p)*q*b.userData.size);});
+    for(let i=0;i<N;i++){const d=3+i*.012,p=easeIO(prog(lt,d,d+1.6)),src=i%2?[-3.2,.5,0]:[-1.6,.4,.4],dst=flow(i,lt);
+      setI(sug,i,lerp(src[0],dst[0],p),lerp(src[1],dst[1],p)+Math.sin(p*Math.PI)*2,lerp(src[2],dst[2],p),lt>3?1:0,lt*2+i);}
+    sug.instanceMatrix.needsUpdate=true;
+    rbc.forEach((r,i)=>{r.position.set(-7+((lt*1.6+i*2.5)%20),3.2+Math.sin(i*1.7)*.45,Math.cos(i*2.1)*.45);r.rotation.set(lt+i,lt*.7,0);});
+    const hx=lerp(-6,7,prog(lt,5.5,12));h.g.visible=lt>5.3;sc(h.g,.42*backOut(prog(lt,5.3,5.8)));
+    h.g.position.set(hx,2.85+Math.abs(Math.sin(lt*5))*.12,0);h.g.rotation.z=Math.sin(lt*5)*.15;
+    const m=easeIO(prog(lt,4,6.5)),cx=lt>5.5?Math.max(-2.4,hx):-2.4;
+    bolt.position.set(cx+1.6,4.9,0);popS(bolt,lt,8.5,T);
+    setCam([cx,lerp(2.2,3.9,m),lerp(8,7.5,m)],[cx,lerp(1,3.1,m),0]);
+  }};
+});
+// 3 — The insulin key opens the cell door
+addScene(21,33,'#b7b0d4',g=>{
+  const {c,door,out}=cellRig(g,[2.2,2,0],-.9);
+  const key=makeKey();key.g.rotation.order='YXZ';g.add(key.g);sc(key.g,.8);
+  const phi=Math.atan2(out.z,-out.x),ins=door.clone().addScaledVector(out,1.5),app=door.clone().addScaledVector(out,2.7),start=new THREE.Vector3(-7,6,2),away=new THREE.Vector3(door.x-1.8,4.3,door.z+1.6);
+  const N=10,sug=makeSugar(N);g.add(sug);
+  const q=i=>door.clone().addScaledVector(out,1+i*.42).setY(.2);
+  const stars=[emo('2b50',.9),emo('2b50',.7),emo('2b50',.8),emo('26a1',1.2),emo('1f389',1)];
+  [[.2,4.6,0],[4.6,3.8,1],[3.6,4.8,-.5],[1,4.2,1.5],[4.2,1.2,2]].forEach((p,i)=>stars[i].position.set(...p));g.add(...stars);
+  const p=new THREE.Vector3();
+  return {update(lt,T){
+    const f=easeIO(prog(lt,.5,4.2)),b=prog(lt,3.6,4.2),i2=easeIO(prog(lt,4.2,4.9)),turn=easeIO(prog(lt,4.9,5.6))*Math.PI/2,lp=easeIO(prog(lt,6.6,7.6));
+    p.lerpVectors(start,app,f);p.y+=Math.sin(f*Math.PI)*1.5;
+    if(lt>4.2)p.lerpVectors(app,ins,i2);
+    if(lt>6.6){p.lerpVectors(ins,away,lp);p.y+=Math.sin(lt*6)*.15*lp;}
+    key.g.position.copy(p);key.g.visible=lt>.5;
+    if(lt<6.6)key.g.rotation.set(turn,lerp(lt*6,phi,b),lerp(Math.sin(lt*4)*.3,Math.PI/2,b));
+    else key.g.rotation.set(Math.PI/2*(1-lp),phi+lp*Math.PI*2+Math.sin(lt*3)*.3*lp,lerp(Math.PI/2,Math.sin(lt*5)*.2,lp));
+    c.pivot.rotation.y=-1.9*backOut(prog(lt,5.6,6.4));
+    for(let i=0;i<N;i++){const d=6.5+i*.22,pp=prog(lt,d,d+.7),a=q(i);
+      setI(sug,i,lerp(a.x,door.x,pp),lerp(.2+Math.abs(Math.sin(lt*4+i))*.25,door.y,pp)+Math.sin(pp*Math.PI)*.8,lerp(a.z,door.z,pp),1-prog(lt,d+.55,d+.7),lt+i);}
+    sug.instanceMatrix.needsUpdate=true;
+    const gl=prog(lt,8.5,9.5);c.mat.emissive.setRGB(gl*.45,gl*.4,0);sc(c.g,1+Math.sin(lt*9)*.04*gl);
+    stars.forEach((s,i)=>popS(s,lt,9+i*.3,T));
+    setCam([lerp(-1.5,-.4,prog(lt,0,12)),3,10],[.6,1.8,0]);
+  }};
+});
+// 4 — No key: sugar piles up, Yassine shows the signs
+addScene(33,50,'#4a4f6a',g=>{
+  const {c,door,out}=cellRig(g,[3.6,2,-.5],-.5);
+  const lock=emo('1f512',.8);lock.position.copy(door).addScaledVector(out,.35);
+  const qm=emo('2753',1.1);qm.position.copy(door).addScaledVector(out,1.9).setY(2.6);g.add(lock,qm);
+  const N=70,sug=makeSugar(N);g.add(sug);
+  const tg=[...Array(N)].map(()=>{const r=Math.sqrt(Math.random())*1.5,a=Math.random()*Math.PI*2;return [1.4+r*Math.cos(a),.14+(1.5-r)*.7*Math.random(),1.4+r*Math.sin(a)];});
+  const kid=makePerson();kid.g.position.set(-3,0,0);kid.g.rotation.y=.35;g.add(kid.g);
+  const glass=mesh(new THREE.CylinderGeometry(.13,.1,.32,12),M(0x8fd8ff,{transparent:true,opacity:.85}));glass.position.y=-.8;kid.armR.add(glass);
+  const S={drop:emo('1f4a7',1),sweat:emo('1f4a6',.7),wc:emo('1f6bd',1),burger:emo('1f354',1),zz:emo('1f4a4',.9),warn:emo('26a0',1.5)};
+  S.drop.position.set(-4.4,3.4,0);S.sweat.position.set(-2.3,3,.5);S.wc.position.set(-4,4.2,0);S.burger.position.set(-2,4.2,0);S.zz.position.set(-1.8,3.3,0);S.warn.position.set(-3,5,0);
+  g.add(...Object.values(S));
+  return {update(lt,T){
+    popS(lock,lt,.5,T);popS(qm,lt,1.5,T);qm.position.y=2.6+Math.sin(T*3)*.15;
+    for(let i=0;i<N;i++){const d=i*.06,p=prog(lt,d,d+.8),t=tg[i];setI(sug,i,t[0],t[1]+(1-bounce(p))*6,t[2],p>0?1:0,i);}
+    sug.instanceMatrix.needsUpdate=true;
+    c.g.rotation.z=Math.sin(lt*2)*.03;
+    pose(kid,lt);glass.visible=lt>4.8&&lt<9.2;
+    if(lt>5&&lt<9){const a=easeIO(prog(lt,5,5.6))*(1-prog(lt,8.4,9));kid.armR.rotation.set(-a*.6,0,.2+a*2.2);kid.head.rotation.x=-a*.3;}
+    if(lt>9&&lt<10.6){kid.body.position.x=Math.sin(T*25)*.05;kid.legL.rotation.z=-.2;kid.legR.rotation.z=.2;}
+    if(lt>10.5&&lt<12.2){const w=Math.sin(T*10)*.15;kid.armL.rotation.set(-1+w,0,.3);kid.armR.rotation.set(-1-w,0,-.3);}
+    const tired=easeIO(prog(lt,12,13));if(tired>0){kid.body.rotation.x=.22*tired;kid.head.rotation.x=.35*tired;kid.eyes.scale.y=lerp(1,.25,tired);kid.armL.rotation.z=-.05;kid.armR.rotation.z=.05;}
+    popS(S.drop,lt,5,T);popS(S.sweat,lt,6.5,T);popS(S.wc,lt,9,T);popS(S.burger,lt,10.5,T);popS(S.zz,lt,12,T);popS(S.warn,lt,13.5,T);
+    if(lt>13.95)sc(S.warn,1.5*(1+Math.sin(T*8)*.08));
+    const m=easeIO(prog(lt,4.5,6.2)),n=easeIO(prog(lt,13.4,14.6));
+    setCam(V(V([2.6,3.2,9.5],[-2.6,2.6,7],m),[-2.8,3.2,8.6],n),V(V([2.2,1.4,0],[-2.8,2.1,0],m),[-2.8,2.7,0],n));
+  }};
+});
+// 5 — At the doctor
+addScene(50,62,'#abcbb6',g=>{
+  const kid=makePerson();kid.g.position.set(-1.3,0,0);kid.g.rotation.y=.4;g.add(kid.g);
+  const cape=capeMesh();kid.body.add(cape);
+  const doc=makePerson({coat:true,skin:0xd9a27a,hair:0x222222,pants:0x2b2b44});g.add(doc.g);sc(doc.g,1.12);
+  const meter=new THREE.Group();meter.add(mesh(new RoundedBoxGeometry(.6,.9,.18,3,.08),0x5b6bff));
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(.44,.34),new THREE.MeshBasicMaterial({color:0xbfffd8}));scr.position.set(0,.16,.1);meter.add(scr);meter.position.set(.1,2.3,1);g.add(meter);
+  const blood=emo('1fa78',.6),ok=emo('2705',.9),medal=emo('1f3c5',1.1),s1=emo('2b50',.8),s2=emo('2728',.9),heart=emo('1f499',1);
+  blood.position.set(-.6,1.5,.9);ok.position.set(.1,3.2,1);medal.position.set(-1.3,3.7,0);s1.position.set(-2.6,3,0);s2.position.set(.2,3.4,0);heart.position.set(1.4,3.6,0);g.add(blood,ok,medal,s1,s2,heart);
+  return {update(lt,T){
+    pose(kid,lt);pose(doc,lt);
+    const w=prog(lt,0,3);doc.g.position.set(lerp(6,1.3,easeOut(w)),0,0);
+    if(w<1){walk(doc,lt);doc.g.rotation.y=-Math.PI/2;}else{doc.g.rotation.y=lerp(-Math.PI/2,-.45,prog(lt,3,3.4));if(lt>3.4&&lt<4.2)doc.armR.rotation.z=2.6+Math.sin(T*12)*.3;}
+    meter.visible=lt>4&&lt<8.2;sc(meter,backOut(prog(lt,4,4.4))*(1-prog(lt,7.9,8.2)));meter.rotation.y=Math.sin(T*2)*.2;
+    if(lt>4.2&&lt<7.2)kid.armR.rotation.set(-1.3,0,.1);
+    popS(blood,lt,4.6,T,6.8);
+    scr.material.color.setHSL(lt>5.5&&lt<6.6?(T*3)%1:.38,1,.75);
+    popS(ok,lt,6.6,T,8);
+    const hero=prog(lt,8,8.5);cape.visible=hero>0;cape.scale.set(Math.max(.001,backOut(hero)),Math.max(.001,backOut(hero)),1);cape.rotation.x=.25+Math.sin(T*7)*.15;
+    if(lt>8){kid.g.position.y=Math.abs(Math.sin((lt-8)*5))*.8;kid.armL.rotation.z=-2.6;kid.armR.rotation.z=2.6;doc.armL.rotation.z=-.6-Math.abs(Math.sin(T*8))*.4;}
+    else kid.g.position.y=0;
+    popS(medal,lt,9,T);popS(s1,lt,8.5,T);popS(s2,lt,8.8,T);popS(heart,lt,9.4,T);
+    const z1=easeIO(prog(lt,4,5)),z2=easeIO(prog(lt,7.3,8.3));
+    setCam(V(V([0,2.6,8.5],[-.3,2.3,5.6],z1),[0,2.9,9.2],z2),V(V([0,1.5,0],[-.3,1.9,0],z1),[0,1.8,0],z2));
+  }};
+});
+// 6 — Heroes of our health
+addScene(62,72,'#d6aaa4',g=>{
+  const kid=makePerson();kid.g.position.set(-.8,0,0);g.add(kid.g);
+  const cape=capeMesh();kid.body.add(cape);
+  const h=makeCube();h.g.position.set(-3,0,0);sc(h.g,.8);g.add(h.g);
+  const key=makeKey();key.g.position.set(1.4,2.2,0);sc(key.g,.7);g.add(key.g);
+  const doc=makePerson({coat:true,skin:0xd9a27a,hair:0x222222,pants:0x2b2b44});doc.g.position.set(3.4,0,-.3);doc.g.rotation.y=-.3;g.add(doc.g);
+  const tips=['1f4a7','26bd','1f34e','1f957','1f6cc'].map(c=>emo(c,1));tips.forEach((s,i)=>{const a=Math.PI*(.15+i*.175);s.position.set(-Math.cos(a)*4.6,3.6+Math.sin(a)*1.5,0);});g.add(...tips);
+  const talk=emo('1f5e3',1.4),love=emo('1f496',1.6);talk.position.set(-1.6,5.6,0);love.position.set(1.2,5.6,0);g.add(talk,love);
+  const CN=160,conf=new THREE.InstancedMesh(new THREE.PlaneGeometry(.14,.24),new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),CN);conf.frustumCulled=false;
+  const col=new THREE.Color(),cd=[...Array(CN)].map(()=>[Math.random()*14-7,Math.random()*8,Math.random()*4-2,Math.random()*6]);
+  for(let i=0;i<CN;i++)conf.setColorAt(i,col.set(BC[i%6]));g.add(conf);
+  return {update(lt,T){
+    [kid,doc].forEach((p,i)=>{pose(p,lt);p.g.position.y=Math.abs(Math.sin(lt*4+i*1.3))*.7;p.armL.rotation.z=-2.5;p.armR.rotation.z=2.5+Math.sin(T*8)*.2;});
+    cape.rotation.x=.3+Math.sin(T*7)*.15;
+    h.g.position.y=Math.abs(Math.sin(lt*4+2))*.9;h.g.rotation.y=Math.sin(lt*2)*.6;
+    key.g.position.y=2.2+Math.sin(lt*3)*.3;key.g.rotation.set(0,lt*2,Math.sin(lt*4)*.2);
+    tips.forEach((s,i)=>popS(s,lt,.5+i*.5,T));popS(talk,lt,4,T);popS(love,lt,4.6,T);
+    for(let i=0;i<CN;i++){const d=cd[i];dummy.position.set(d[0]+Math.sin(lt+d[3])*.4,8-((lt*2+d[1])%9),d[2]);dummy.rotation.set(lt*3+d[3],lt*2,d[3]);dummy.scale.setScalar(lt>.3?1:.0001);dummy.updateMatrix();conf.setMatrixAt(i,dummy.matrix);}
+    conf.instanceMatrix.needsUpdate=true;
+    const a=Math.sin(lt*.45)*.55;setCam([Math.sin(a)*10,3.2,Math.cos(a)*10],[0,2,0]);
+  }};
+});
+
+// player
+let t=0,playing=false,started=false,cur=-1,lastCap=-2,visible=true,last=performance.now();
+new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(screen);
+const progEl=$('prog');
+SC.forEach(s=>{const d=document.createElement('span');d.className='dot';d.style.left=`calc(${s.start/DUR*100}% + 2px)`;progEl.appendChild(d);});
+function play(){if(t>=DUR-.05)t=0;playing=started=true;$('overlay').classList.add('hide');$('ppBtn').textContent='❚❚';
+  if(hasAudio&&t<vo.duration){vo.currentTime=t;vo.play().catch(()=>{});}}
+function pause(){playing=false;vo.pause();$('ppBtn').textContent='▶';}
+function seek(x){t=clamp01(x)*DUR;if(hasAudio){if(t<vo.duration){vo.currentTime=t;if(playing)vo.play().catch(()=>{});}else vo.pause();}lastCap=-2;}
+$('overlay').onclick=play;
+$('ppBtn').onclick=()=>playing?pause():play();
+$('rsBtn').onclick=()=>{seek(0);play();};
+$('muteBtn').onclick=()=>{vo.muted=!vo.muted;$('muteBtn').textContent=vo.muted?'🔇':'🔊';};
+progEl.onclick=e=>{const r=progEl.getBoundingClientRect();seek((e.clientX-r.left)/r.width);if(!playing)play();};
+const dbg=location.search.match(/[?&]t=([\d.]+)/);if(dbg){started=true;t=+dbg[1];$('overlay').classList.add('hide');screen.scrollIntoView({block:'center'});}
+window.__tvLang=()=>{lastCap=-2;cur=-2;if(!$('overlay').classList.contains('hide'))$('overlayTxt').textContent=started&&t>=DUR?tx().replay:tx().play;};
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.05,(now-last)/1000);last=now;const T=now/1000;
+  if(playing){if(hasAudio&&!vo.paused&&!vo.ended)t=vo.currentTime;else t+=dt;
+    if(t>=DUR){t=DUR;pause();$('overlay').classList.remove('hide');$('overlayTxt').textContent=tx().replay;}}
+  if(!visible)return;
+  const tt=started?Math.min(t,DUR-.001):2+(T%6);
+  let k=SC.findIndex(s=>tt>=s.start&&tt<s.end);if(k<0)k=SC.length-1;
+  if(k!==cur){SC.forEach((s,i)=>s.g.visible=i===k);
+    if(cur>=0&&playing){const w=$('wipe');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');}
+    cur=k;$('chapter').textContent=`${k+1}. ${tx().chapters[k]}`;}
+  const s=SC[k];s.update(tt-s.start,T);
+  scene.background.lerp(s.sky,.06);
+  blobs.forEach((b,i)=>{b.rotation.x=T*.3+i;b.rotation.y=T*.2+b.userData.s;});
+  const li=started?SCRIPT.findLastIndex(l=>l[0]<=t):-1;
+  if(li!==lastCap){lastCap=li;const c=$('caption');
+    c.textContent=li>=0?SCRIPT[li][{tn:1,ar:2,fr:3}[LANG]]:'';c.dir=LANG==='fr'?'ltr':'rtl';c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');}
+  $('fill').style.width=(t/DUR*100)+'%';
+  renderer.render(scene,camera);
+}
+requestAnimationFrame(frame);
+}
+
+setLang(LANG);
+</script>
+</body>
+</html>

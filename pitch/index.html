@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sup’Sokker — Pitch Ideathon PACTE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<style>
+:root{--bg:#0b1326;--panel:rgba(18,30,58,.78);--line:rgba(143,179,236,.22);--blue:#4f86d9;--blue-l:#8fb3ec;--red:#e5534b;--green:#3fb68b;--muted:#aab4cc;--white:#f4f7fc}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;color:var(--white);font-family:'Tajawal',system-ui,sans-serif}
+#bg{position:fixed;inset:0;width:100%;height:100%;display:block}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+.slide{position:absolute;inset:0;padding:100px 130px;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+.slide.on{opacity:1;visibility:visible}
+.r{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.on .r{opacity:1;transform:none;transition-delay:calc(var(--d,0) * 110ms + 150ms)}
+body.print .slide,body.print .r{transition:none!important}
+h1,h2,h3{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;margin:0;line-height:1.12}
+h2{font-size:64px;margin-bottom:34px}
+.eyebrow{font-size:22px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-l);margin-bottom:22px}
+p{margin:0}
+.muted{color:var(--muted)}
+.src{font-size:17px;color:var(--muted)}
+.src a{color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px 34px;backdrop-filter:blur(6px)}
+.pill{display:inline-block;border:1px solid var(--line);background:rgba(79,134,217,.14);border-radius:999px;padding:8px 22px;font-size:24px;font-weight:700;margin-inline-end:12px}
+/* 1 — title */
+.s-title h1{font-size:170px;letter-spacing:-.02em}
+.s-title .tag{font-size:46px;font-family:'Libre Baskerville',serif;font-style:italic;color:var(--blue-l);margin:18px 0 44px;max-width:1000px;line-height:1.3}
+.s-title .one{font-size:30px;max-width:980px;line-height:1.5;margin:40px 0 0}
+.team{position:absolute;bottom:90px;left:130px;font-size:24px;color:var(--muted)}
+.team b{color:var(--white)}
+/* 2 — problem */
+.s-prob .left{width:960px}
+.stats{display:flex;gap:60px;margin-bottom:34px}
+.stat b{display:block;font-family:'Libre Baskerville',serif;font-size:104px;line-height:1;color:var(--white)}
+.stat b.red{color:var(--red)}
+.stat span{display:block;font-size:26px;color:var(--muted);margin-top:10px;max-width:400px;line-height:1.35}
+ul.clean{list-style:none;padding:0;margin:0 0 30px}
+ul.clean li{font-size:29px;line-height:1.4;padding:7px 0 7px 38px;position:relative}
+ul.clean li::before{content:"";position:absolute;left:4px;top:20px;width:14px;height:14px;border-radius:50%;border:3px solid var(--blue)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.kpi div{font-size:24px;line-height:1.4}
+.kpi b{display:block;font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-l);margin-bottom:6px}
+.fieldcap{position:absolute;right:150px;bottom:150px;width:640px;text-align:center;font-size:22px;color:var(--muted)}
+.fieldcap i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;margin:0 6px 0 16px}
+/* 3 — solution */
+.steps{position:absolute;left:130px;right:130px;bottom:96px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 28px;min-height:240px}
+.step .n{font-family:'Libre Baskerville',serif;font-size:54px;color:var(--blue-l);line-height:1}
+.step h3{font-size:30px;margin:12px 0 10px}
+.step p{font-size:23px;line-height:1.4;color:var(--muted)}
+.step.hl{border-color:rgba(229,83,75,.6)}
+.step.hl .n{color:var(--red)}
+.claim{position:absolute;right:130px;top:112px;font-size:28px;text-align:right;line-height:1.5;color:var(--muted)}
+.claim b{color:var(--white)}
+/* 4 — difference */
+.s-diff .cols{display:grid;grid-template-columns:780px 1fr;gap:50px}
+.s-diff ul.clean li{font-size:28px}
+.honest{font-size:22px;line-height:1.5;color:var(--muted);border-left:4px solid var(--blue);padding-left:20px;margin-top:10px}
+.shots{position:relative;height:760px;margin-top:10px}
+.shots img{position:absolute;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+/* 5 — plan */
+table{width:100%;border-collapse:collapse;font-size:24px}
+th{text-align:left;font-size:18px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-l);padding:0 14px 16px;border-bottom:1px solid var(--line)}
+td{padding:17px 14px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.35}
+td.k{font-family:'Libre Baskerville',serif;font-size:30px;color:var(--blue-l);width:56px}
+td.st{font-weight:700;width:620px}
+td.lv{color:var(--muted);width:520px}
+td.pe{white-space:nowrap;width:140px}
+.gantt{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;width:300px}
+.gantt i{height:18px;border-radius:3px;background:rgba(143,179,236,.12)}
+.gantt i.f{background:var(--blue)}
+.phase{display:inline-block;font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-l);border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin-left:10px;vertical-align:middle}
+/* 6 — feasibility */
+.three{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:28px}
+.three h3{font-size:30px;margin-bottom:18px}
+.three li{font-size:23px;line-height:1.4;padding:7px 0}
+.three ul{padding-left:22px;margin:0}
+.risk{padding:10px 0;border-bottom:1px solid var(--line);font-size:23px;line-height:1.4}
+.risk:last-child{border:0}
+.risk b{color:var(--red)}
+.risk span{color:var(--muted)}
+/* 7 — conclusion */
+.s-end .msg{font-family:'Libre Baskerville',serif;font-size:60px;line-height:1.3;max-width:1120px;margin-top:150px}
+.s-end .msg em{color:var(--blue-l)}
+.s-end .thanks{font-size:34px;margin-top:60px;color:var(--muted)}
+/* 8 — sources */
+.s-src li{font-size:25px;line-height:1.45;padding:8px 0;color:var(--muted)}
+.s-src li b{color:var(--white)}
+/* ui */
+#bar{position:fixed;left:0;bottom:0;height:4px;background:var(--blue);transition:width .5s ease;z-index:5}
+#count{position:fixed;right:22px;bottom:14px;font-size:15px;color:var(--muted);z-index:5}
+#timer{position:fixed;right:22px;top:16px;font:700 22px 'Tajawal';color:var(--white);background:rgba(18,30,58,.85);border:1px solid var(--line);border-radius:10px;padding:4px 14px;display:none;z-index:5}
+#timer.late{color:var(--red)}
+#hint{position:fixed;left:22px;bottom:14px;font-size:15px;color:var(--muted);z-index:5}
+body.print #bar,body.print #count,body.print #hint,body.print #timer{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="stage">
+
+  <!-- 1. Équipe & projet (15 s) -->
+  <section class="slide s-title">
+    <div class="eyebrow r">Ideathon PACTE · Scout Ouardia × Sup'Com</div>
+    <h1 class="r" style="--d:1">Sup’Sokker</h1>
+    <div class="tag r" style="--d:2">Repérer tôt le diabète de l'enfant, à l'école.</div>
+    <div class="r" style="--d:3"><span class="pill">Axe 2 · Humanitaire</span><span class="pill">Axe 3 · Éducation &amp; technologie</span></div>
+    <p class="one r" style="--d:4">Un questionnaire trilingue de 2 minutes pour savoir <b>quels élèves tester en priorité</b>, puis une équipe sur le terrain avec des médecins.</p>
+    <div class="team r" style="--d:5">Équipe : <b>Mehdi Belhaj Ismail</b> · <b>Ines Ben Mustapha</b> · <b>Iheb Atoui</b> · <b>Adem Ben Salah</b> · <b>Fatma Ezzahra</b></div>
+  </section>
+
+  <!-- 2. Problématique & impact (45 s) -->
+  <section class="slide s-prob">
+    <div class="left">
+      <div class="eyebrow r">Problématique</div>
+      <h2 class="r" style="--d:1">Un diabète d'enfant souvent repéré trop tard</h2>
+      <div class="stats r" style="--d:2">
+        <div class="stat"><b>≈ 1 340</b><span>enfants vivent avec un diabète de type 1 en Tunisie¹</span></div>
+        <div class="stat"><b class="red">≈ 250</b><span>nouveaux cas d'enfants chaque année¹ ²</span></div>
+      </div>
+      <ul class="clean r" style="--d:3">
+        <li>Des signes discrets : soif, pipi fréquent, fatigue, amaigrissement</li>
+        <li>Les familles modestes ont peu accès au dépistage</li>
+        <li>Les pédiatres appellent à sensibiliser parents et écoles²</li>
+      </ul>
+      <div class="panel kpi r" style="--d:4">
+        <div><b>Indicateur 1</b>≥ 80 % des élèves des écoles partenaires ont rempli le questionnaire</div>
+        <div><b>Indicateur 2</b>100 % des élèves « priorité » testés et orientés vers un médecin</div>
+      </div>
+      <p class="src r" style="--d:5;margin-top:18px">¹ L'Economiste Maghrébin, 17/11/2024 · ² Mosaïque FM, pédiatre endocrinologue</p>
+    </div>
+    <div class="fieldcap r" style="--d:3">1 point = 1 enfant diabétique<i style="background:#e5534b"></i>nouveaux cas d'une année</div>
+  </section>
+
+  <!-- 3. Solution (45 s) -->
+  <section class="slide s-sol">
+    <div class="eyebrow r">Solution</div>
+    <h2 class="r" style="--d:1">Trier d'abord, tester ensuite</h2>
+    <div class="claim r" style="--d:2"><b>Moins d'enfants à tester</b><br>→ moins de coûts<br>→ plus d'écoles couvertes</div>
+    <div class="steps">
+      <div class="step r" style="--d:3"><div class="n">1</div><h3>Questionnaire</h3><p>11 questions en français, arabe et derja, remplies par l'élève ou l'enseignant</p></div>
+      <div class="step r" style="--d:4"><div class="n">2</div><h3>Tri automatique</h3><p>Score de risque vert · orange · rouge : on ne retient que les cas à risque</p></div>
+      <div class="step hl r" style="--d:5"><div class="n">3</div><h3>Dépistage ciblé</h3><p>Notre équipe accompagne des médecins à l'école : glycémie au bout du doigt</p></div>
+      <div class="step r" style="--d:6"><div class="n">4</div><h3>Solutions</h3><p>Orientation vers un centre de diabétologie, suivi, sensibilisation des familles</p></div>
+    </div>
+  </section>
+
+  <!-- 4. Différence + démo (suite solution) -->
+  <section class="slide s-diff">
+    <div class="cols">
+      <div>
+        <div class="eyebrow r">Ce qui nous différencie</div>
+        <h2 class="r" style="--d:1">Un outil déjà prêt, pensé pour la Tunisie</h2>
+        <ul class="clean r" style="--d:2">
+          <li>Trilingue, y compris le <b>dialecte tunisien</b></li>
+          <li>Deux versions : <b>enfants</b> (dessin animé 3D) et <b>adultes</b></li>
+          <li>Carte des centres de diabétologie les plus proches</li>
+          <li>Tableau de bord enseignant / médecin, export Excel</li>
+          <li>On ne s'arrête pas au site : <b>on va jusqu'au test</b></li>
+        </ul>
+        <p class="honest r" style="--d:3">Inspiration : « Dia-Beating à l'école » (FID) forme le personnel scolaire en Tunisie. Notre valeur ajoutée : le <b style="color:#fff">repérage actif</b> des élèves et l'accompagnement jusqu'au médecin.</p>
+      </div>
+      <div class="shots">
+        <img class="r" style="--d:3;width:440px;left:0;top:0;transform:rotate(-2.5deg)" src="img/video.png" alt="Dessin animé 3D du site">
+        <img class="r" style="--d:4;width:450px;right:0;top:30px;transform:rotate(2deg)" src="img/choose.png" alt="Choix enfant ou adulte">
+        <img class="r" style="--d:5;width:420px;left:30px;top:360px;transform:rotate(1.5deg)" src="img/quiz.png" alt="Questionnaire">
+        <img class="r" style="--d:6;width:460px;right:0;top:390px;transform:rotate(-1.5deg)" src="img/map.png" alt="Carte des centres">
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Plan d'action (45 s) -->
+  <section class="slide s-plan">
+    <div class="eyebrow r">Plan d'action · 14 semaines</div>
+    <h2 class="r" style="--d:1">Six étapes, de la validation à l'évaluation</h2>
+    <table class="r" style="--d:2">
+      <tr><th></th><th>Étape</th><th>Livrable</th><th>Période</th><th>Semaines 1 → 14</th></tr>
+      <tr><td class="k">1</td><td class="st">Validation médicale du questionnaire <span class="phase">Définition</span></td><td class="lv">Questionnaire et score validés par des pédiatres</td><td class="pe">S1 – S3</td><td><div class="gantt" data-w="1-3"></div></td></tr>
+      <tr><td class="k">2</td><td class="st">Partenariats &amp; autorisations</td><td class="lv">Accords écoles, délégation, parents</td><td class="pe">S2 – S5</td><td><div class="gantt" data-w="2-5"></div></td></tr>
+      <tr><td class="k">3</td><td class="st">Pilote du site dans une classe <span class="phase">Réalisation</span></td><td class="lv">Site v1 corrigé, retours terrain</td><td class="pe">S4 – S6</td><td><div class="gantt" data-w="4-6"></div></td></tr>
+      <tr><td class="k">4</td><td class="st">Sensibilisation + questionnaire (2–3 écoles) <span class="phase">Communication</span></td><td class="lv">Liste des élèves « priorité »</td><td class="pe">S7 – S9</td><td><div class="gantt" data-w="7-9"></div></td></tr>
+      <tr><td class="k">5</td><td class="st">Journées de dépistage avec les médecins</td><td class="lv">Résultats des tests, enfants orientés</td><td class="pe">S10 – S12</td><td><div class="gantt" data-w="10-12"></div></td></tr>
+      <tr><td class="k">6</td><td class="st">Évaluation &amp; bilan <span class="phase">Évaluation</span></td><td class="lv">Rapport d'impact (2 indicateurs)</td><td class="pe">S13 – S14</td><td><div class="gantt" data-w="13-14"></div></td></tr>
+    </table>
+  </section>
+
+  <!-- 6. Faisabilité, risques (30 s) -->
+  <section class="slide s-feas">
+    <div class="eyebrow r">Faisabilité</div>
+    <h2 class="r" style="--d:1">Qui fait quoi, avec quoi, et ce qui peut bloquer</h2>
+    <div class="three">
+      <div class="panel r" style="--d:2"><h3>Rôles (5)</h3><ul>
+        <li>Coordination &amp; pitch</li><li>Développement web</li><li>Partenariats santé &amp; écoles</li><li>Communication &amp; sensibilisation</li><li>Données &amp; évaluation</li></ul></div>
+      <div class="panel r" style="--d:3"><h3>Ressources</h3><ul>
+        <li>Médecins bénévoles (CHU, associations)</li><li>Lecteurs de glycémie, bandelettes</li><li>Tablettes dans les écoles</li><li>Hébergement web (quasi gratuit)</li><li>Logistique des Scouts</li></ul></div>
+      <div class="panel r" style="--d:4"><h3>Risques → parades</h3>
+        <div class="risk"><b>Autorisations lentes</b><br><span>→ démarrer dès S2, appui des Scouts et des délégations</span></div>
+        <div class="risk"><b>Faux positifs, inquiétude</b><br><span>→ « ce n'est pas un diagnostic » : test confirmé par un médecin</span></div>
+        <div class="risk"><b>Données d'enfants</b><br><span>→ accord parental, anonymisation, stockage local</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Conclusion -->
+  <section class="slide s-end">
+    <div class="eyebrow r">Message clé</div>
+    <p class="msg r" style="--d:1">Deux minutes de questionnaire.<br>Une goutte de sang.<br><em>Un enfant pris en charge à temps.</em></p>
+    <p class="thanks r" style="--d:2">Sup’Sokker · Merci — vos questions ?</p>
+  </section>
+
+  <!-- 8. Sources -->
+  <section class="slide s-src">
+    <div class="eyebrow r">Sources</div>
+    <h2 class="r" style="--d:1">Données et visuels</h2>
+    <ol class="r" style="--d:2">
+      <li><b>L'Economiste Maghrébin</b>, 17/11/2024 — « 1 340 enfants touchés par le diabète de type 1 : urgence de sensibiliser les parents ». leconomistemaghrebin.com</li>
+      <li><b>Mosaïque FM</b> — une pédiatre : « 250 cas par an de diabète de type 1 chez l'enfant » et appel à la sensibilisation. mosaiquefm.net</li>
+      <li><b>Kapitalis / Tuniscope</b>, nov. 2026 — lancement du premier registre national du diabète de type 1 (STEDIAM).</li>
+      <li><b>FID – Fédération Internationale du Diabète</b> — projet « Dia-Beating à l'école ». idf.org</li>
+      <li><b>Visuels</b> — captures de notre site Sup’Sokker ; icônes Twemoji (CC BY 4.0) ; carte © OpenStreetMap ; animation 3D : three.js.</li>
+    </ol>
+  </section>
+</div>
+
+<div id="bar"></div><div id="count"></div><div id="timer">3:00</div>
+<div id="hint">← → naviguer · F plein écran · T chrono 3 min</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+/* ---------- slides & navigation ---------- */
+const stage=document.getElementById('stage'), slides=[...document.querySelectorAll('.slide')];
+const params=new URLSearchParams(location.search), PRINT=params.has('print');
+if(PRINT)document.body.classList.add('print');
+document.querySelectorAll('.gantt').forEach(g=>{const [a,b]=g.dataset.w.split('-').map(Number);g.innerHTML=Array.from({length:14},(_,i)=>`<i class="${i+1>=a&&i+1<=b?'f':''}"></i>`).join('');});
+let cur=0;
+function go(n){
+  cur=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,i)=>s.classList.toggle('on',i===cur));
+  document.getElementById('count').textContent=`${cur+1} / ${slides.length}`;
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  if(!PRINT)history.replaceState(null,'','#'+(cur+1));
+  setMode(cur);
+}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1);}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1);}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+  else if(e.key.toLowerCase()==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+  else if(e.key.toLowerCase()==='t')toggleTimer();
+});
+addEventListener('click',e=>{if(e.target.closest('a'))return;go(e.clientX<innerWidth*0.3?cur-1:cur+1);});
+let tStart=null,tInt=null;const timerEl=document.getElementById('timer');
+function toggleTimer(){
+  if(tInt){clearInterval(tInt);tInt=null;timerEl.style.display='none';return;}
+  tStart=Date.now();timerEl.style.display='block';timerEl.classList.remove('late');
+  tInt=setInterval(()=>{const left=180-Math.floor((Date.now()-tStart)/1000),a=Math.abs(left);
+    timerEl.textContent=(left<0?'-':'')+Math.floor(a/60)+':'+String(a%60).padStart(2,'0');timerEl.classList.toggle('late',left<0);},250);
+}
+
+/* ---------- three.js background ---------- */
+const canvas=document.getElementById('bg');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:PRINT});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b1326);scene.fog=new THREE.Fog(0x0b1326,16,42);
+const camera=new THREE.PerspectiveCamera(40,16/9,.1,100);
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();
+  stage.style.transform=`translate(-50%,-50%) scale(${Math.min(w/1920,h/1080)})`;}
+addEventListener('resize',resize);resize();
+scene.add(new THREE.HemisphereLight(0xcfe0ff,0x0b1326,1.3));
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(5,6,8);scene.add(key);
+
+// dust
+const DN=700,dpos=new Float32Array(DN*3);for(let i=0;i<DN;i++){dpos[i*3]=(Math.random()-.5)*44;dpos[i*3+1]=(Math.random()-.5)*26;dpos[i*3+2]=-22+Math.random()*24;}
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dpos,3));
+const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0x8fb3ec,size:.06,transparent:true,opacity:.55}));scene.add(dust);
+
+// blue ring (diabetes symbol) + sugar cubes
+const ring=new THREE.Group();scene.add(ring);
+ring.add(new THREE.Mesh(new THREE.TorusGeometry(2.4,.42,48,160),new THREE.MeshStandardMaterial({color:0x2f6fd0,metalness:.35,roughness:.28,emissive:0x0a2a66,emissiveIntensity:.5})));
+const cubes=new THREE.Group();scene.add(cubes);
+const cubeGeo=new RoundedBoxGeometry(.42,.42,.42,3,.07),cubeMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.35});
+for(let i=0;i<24;i++){const m=new THREE.Mesh(cubeGeo,cubeMat);m.userData={a:Math.random()*Math.PI*2,r:2.9+Math.random()*1.0,y:(Math.random()-.5)*3.2,s:.15+Math.random()*.25,sp:Math.random()};cubes.add(m);}
+
+// field: 1 340 children, 250 new cases
+const FN=1340,COLS=45,field=new THREE.InstancedMesh(new THREE.SphereGeometry(.042,10,8),new THREE.MeshStandardMaterial({roughness:.5}),FN);
+const fieldG=new THREE.Group();fieldG.add(field);scene.add(fieldG);fieldG.position.set(4.25,.3,0);fieldG.rotation.y=-.25;
+const SEL=new Set();{let q=42;while(SEL.size<250){q=(q*1103515245+12345)%2147483648;SEL.add(Math.floor(q/65536)%FN);}}const isNew=i=>SEL.has(i);const cA=new THREE.Color(0x5d7bb0),cR=new THREE.Color(0xe5534b);
+for(let i=0;i<FN;i++)field.setColorAt(i,isNew(i)?cR:cA);
+
+// funnel: questionnaire → triage → targeted tests → care
+const PN=420,parts=new THREE.InstancedMesh(new THREE.SphereGeometry(.075,10,8),new THREE.MeshStandardMaterial({roughness:.45}),PN);
+const funnel=new THREE.Group();funnel.add(parts);scene.add(funnel);
+const pd=Array.from({length:PN},()=>({o:Math.random()*17,y:(Math.random()*2-1)*1.5,z:(Math.random()*2-1)*1.0,risk:Math.random()<.1}));
+const GX=[-4.5,-1.5,1.5,4.5],GR=[1.75,1.75,.8,.8];
+GX.forEach((x,i)=>{const g=new THREE.Mesh(new THREE.TorusGeometry(GR[i],.035,8,72),new THREE.MeshBasicMaterial({color:i===2?0xe5534b:0x8fb3ec,transparent:true,opacity:.85}));g.rotation.y=Math.PI/2;g.position.set(x,.6,0);funnel.add(g);});
+const cW=new THREE.Color(0xdfe8ff),cG=new THREE.Color(0x3fb68b),cB=new THREE.Color(0x4f86d9);
+
+// modes per slide: [ring, cubes, field, funnel], ring position, camera position
+const MODES=[
+  {v:[1,1,0,0],ring:[5.1,.1,0],cam:[0,0,12]},
+  {v:[0,0,1,0],ring:[6,0,-4],cam:[0,0,12]},
+  {v:[0,0,0,1],ring:[6,0,-4],cam:[0,0,13]},
+  {v:[0,0,0,0],ring:[6,0,-4],cam:[0,.4,12]},
+  {v:[0,0,0,0],ring:[6,0,-4],cam:[0,-.4,12]},
+  {v:[0,0,0,0],ring:[6,0,-4],cam:[.6,0,12]},
+  {v:[1,1,0,0],ring:[5.6,0,0],cam:[0,0,12]},
+  {v:[0,0,0,0],ring:[6,0,-4],cam:[0,0,12]},
+];
+const vis=[0,0,0,0],groups=[ring,cubes,fieldG,funnel],ringPos=new THREE.Vector3(4.7,.1,0),camPos=new THREE.Vector3(0,0,12);
+let mode=MODES[0];
+function setMode(i){mode=MODES[i]||MODES[0];if(PRINT){mode.v.forEach((v,k)=>vis[k]=v);ringPos.set(...mode.ring);camPos.set(...mode.cam);}}
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+
+const dummy=new THREE.Object3D(),clock=new THREE.Clock();
+function frame(){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.05,clock.getDelta()),T=PRINT?6:clock.elapsedTime,k=PRINT?1:Math.min(1,dt*2.6);
+  mode.v.forEach((v,i)=>{vis[i]+=(v-vis[i])*k;const g=groups[i];g.visible=vis[i]>.004;g.scale.setScalar(Math.max(.0001,vis[i]));});
+  ringPos.lerp(new THREE.Vector3(...mode.ring),k);ring.position.copy(ringPos);cubes.position.copy(ringPos);
+  ring.rotation.set(Math.sin(T*.35)*.35+.25,T*.25,0);
+  cubes.children.forEach((c,i)=>{const d=c.userData,a=d.a+T*d.s;c.position.set(Math.cos(a)*d.r,d.y+Math.sin(T*.8+i)*.25,Math.sin(a)*d.r*.6);c.rotation.set(T*d.sp,T*.6+i,0);});
+  if(fieldG.visible){for(let i=0;i<FN;i++){const c=i%COLS,r=Math.floor(i/COLS),nw=isNew(i);
+      dummy.position.set((c-22)*.115,(14.5-r)*.115,Math.sin(T*1.2+(c+r)*.25)*.09);dummy.scale.setScalar(nw?1.15+.35*(.5+.5*Math.sin(T*3+i)):1);dummy.updateMatrix();field.setMatrixAt(i,dummy.matrix);}
+    field.instanceMatrix.needsUpdate=true;fieldG.rotation.y=-.25+Math.sin(T*.3)*.05;}
+  if(funnel.visible){for(let i=0;i<PN;i++){const p=pd[i],x=-8.5+((T*1.4+p.o)%17);let f,y,s=1,col=cW;
+      if(x<-4.5)f=1;else if(x<-1.5)f=1-.65*((x+4.5)/3);else f=.35;
+      y=.6+p.y*f;let z=p.z*f;
+      if(x>=-1.5){if(p.risk){const f2=x<1.5?.35-.15*((x+1.5)/3):.2;y=.6+p.y*f2;z=p.z*f2;col=x<4.5?cR:cB;}
+        else{col=cG;y-=(x+1.5)**2*.35;s=Math.max(0,1-(x+1.5)/2.4);}}
+      dummy.position.set(x,y,z);dummy.scale.setScalar(Math.max(.0001,s*(p.risk&&x>=-1.5?1.5:1)));dummy.updateMatrix();parts.setMatrixAt(i,dummy.matrix);parts.setColorAt(i,col);}
+    parts.instanceMatrix.needsUpdate=true;parts.instanceColor.needsUpdate=true;}
+  dust.rotation.y=T*.01;
+  camPos.lerp(new THREE.Vector3(...mode.cam),k);
+  camera.position.set(camPos.x+(PRINT?0:mx*.8),camPos.y+(PRINT?0:-my*.5),camPos.z);camera.lookAt(0,0,0);
+  renderer.render(scene,camera);
+}
+frame();
+const start=PRINT?(+params.get('print')||1)-1:(parseInt(location.hash.slice(1))||1)-1;
+go(start);
+</script>
+</body>
+</html>
